@@ -3,8 +3,9 @@ const mongoose = require('mongoose');
 const carePlanSchema = new mongoose.Schema({
     planName: {
         type: String,
-        required: ["true", "Patient name is requried"],
-        trim: true
+        required: [true, "Care plan name is requried"],
+        trim: true,
+        unique: true
     },
     stage: {
         type: String,
@@ -13,7 +14,7 @@ const carePlanSchema = new mongoose.Schema({
     },
     visits: {
         type: Number,
-        required: ["true", "Total visits is requried"],
+        required: [true, "Total visits is requried"],
     },
     frequency: {
         fiveperweek: Number,
@@ -40,11 +41,11 @@ const carePlanSchema = new mongoose.Schema({
         qty: Number,
     },
     addon: {
-        name: Number,
+        name: String,
         qty: Number,
     },
 })
 
-const CarePlan = mongoose.model('care_plan', carePlanSchema);
+const CarePlan = mongoose.model('careplan', carePlanSchema);
 
 module.exports = CarePlan

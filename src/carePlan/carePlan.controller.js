@@ -24,6 +24,25 @@ module.exports.getAllCarePlan = async (req, res) => {
   }
 };
 
+module.exports.getAllCarePlanTemplate = async (req, res) => {
+  try {
+    const plans = await findAllCarePlanTemplate();
+    res.status(200).json({
+      total: plans.length,
+      data: {
+        plans,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({
+      error: err.message,
+      data: null,
+      token: null,
+      message: "something went wrong",
+    });
+  }
+};
+
 module.exports.getCarePlan = async (req, res) => {
   try {
     const plan = await findCarePlanByName(req.body);
@@ -71,6 +90,23 @@ module.exports.updateCarePlan = async (req, res) => {
       plan: {
         newPlan,
       },
+    });
+  } catch (err) {
+    res.status(404).json({
+      error: err.message,
+      data: null,
+      token: null,
+      message: "Cann't create!",
+    });
+  }
+};
+
+module.exports.deleteCarePlan = async (req, res) => {
+  try {
+    const newPlan = await deletePlan(req.params.careid);
+
+    res.status(200).json({
+      status: "success"
     });
   } catch (err) {
     res.status(404).json({

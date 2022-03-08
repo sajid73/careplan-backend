@@ -30,11 +30,7 @@ app.use("/patients", patientRouter);
 app.use("/careplan", carePlanRouter);
 app.use("/feeschedule", feeScheduleRouter);
 app.all("*", (req, res, next) => {
-  next(
-    new AppError(
-      `Can't find requested url ${req.originalUrl} on this server. Please try with correct url.`
-    )
-  );
+  next(new AppError(`Can't find ${req.originalUrl} on this server!`));
 });
 
 app.use(globalErrorHandler);

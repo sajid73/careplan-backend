@@ -44,6 +44,10 @@ const carePlanSchema = new mongoose.Schema({
         name: String,
         qty: Number,
     },
+    isTemplate: {
+        type: Boolean,
+        select: false
+    },
 })
 
 const CarePlan = mongoose.model('careplan', carePlanSchema);

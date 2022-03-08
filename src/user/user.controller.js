@@ -1,9 +1,9 @@
-const userService = require('./user.service');
-const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
+const userService = require("./user.service");
+const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
 module.exports.isAuthenticated = async (req, res, next) => {
-  console.log('checking auth', req.headers);
+  // console.log("checking auth", req.headers);
   try {
     const verified = await jwt.verify(
       req.headers.token,
@@ -15,7 +15,7 @@ module.exports.isAuthenticated = async (req, res, next) => {
         error: true,
         data: null,
         token: null,
-        message: 'user not authenticated',
+        message: "user not authenticated",
       });
     }
     req.headers.email = verified.data.email;
@@ -26,7 +26,7 @@ module.exports.isAuthenticated = async (req, res, next) => {
       error: e.message,
       data: undefined,
       token: undefined,
-      message: 'something went wrong',
+      message: "something went wrong",
     });
   }
 };
@@ -41,35 +41,37 @@ const hashPassword = (password, saltRound) => {
 };
 
 module.exports.register = async (req, res) => {
-  console.log('register user req received..', req.body);
+  // console.log("register user req received..", req.body);
   try {
     const { body } = req;
     const saltRound = 10;
     const existing = await userService.findUserByEmail(req.body.email);
-    if (existing) return res.status(201).json({ error: true, message: 'Email already exists..' });
+    if (existing)
+      return res
+        .status(201)
+        .json({ error: true, message: "Email already exists.." });
     body.password = await hashPassword(body.password, saltRound);
     const user = await userService.createUser(body);
     const userObj = JSON.parse(JSON.stringify(user));
     delete userObj.password;
 
-    console.log(process.env.JWT_SECRET, 'jwt secret');
     const token = await jwt.sign(
       {
-        email: userObj.email,
+        id: userObj._id,
       },
       process.env.JWT_SECRET,
       {
-        expiresIn: '1h',
+        expiresIn: "1h",
       }
     );
     const refresh = await jwt.sign(
       {
         id: userObj._id,
       },
-      process.env.REFRESH_SECRET,
+      process.env.REFRESH_SECRET
     );
 
-    const refreshToken = await userService.addToken({token: refresh});
+    const refreshToken = await userService.addToken({ token: refresh });
 
     // send verification code
     await verifyController.sendVerificationMail(body.email);
@@ -78,7 +80,7 @@ module.exports.register = async (req, res) => {
       error: false,
       token,
       refresh: refreshToken.token,
-      message: 'registration completed, verify email to confirm.',
+      message: "registration completed, verify email to confirm.",
     });
   } catch (e) {
     console.error(e);
@@ -86,7 +88,7 @@ module.exports.register = async (req, res) => {
       error: e,
       data: null,
       token: null,
-      message: 'something went wrong',
+      message: "something went wrong",
     });
   }
 };
@@ -114,7 +116,7 @@ module.exports.login = async (req, res) => {
         error: false,
         data: null,
         token: null,
-        message: 'User credentials didn\'t matched',
+        message: "User credentials didn't matched",
       });
     }
     if (!user.isVerified) {
@@ -122,7 +124,7 @@ module.exports.login = async (req, res) => {
         error: false,
         data: null,
         token: null,
-        message: 'User email isn\'t verified',
+        message: "User email isn't verified",
       });
     }
 
@@ -136,14 +138,14 @@ module.exports.login = async (req, res) => {
       },
       process.env.JWT_SECRET,
       {
-        expiresIn: '1h',
+        expiresIn: "1h",
       }
     );
     const refresh = await jwt.sign(
       {
-        email: userObj.email,
+        id: userObj.id,
       },
-      process.env.REFRESH_SECRET,
+      process.env.REFRESH_SECRET
     );
     const refreshToken = await userService.addToken({ token: refresh });
 
@@ -152,7 +154,7 @@ module.exports.login = async (req, res) => {
       user: userObj,
       token: token,
       refresh: refreshToken.token,
-      message: 'login successful',
+      message: "login successful",
     });
   } catch (e) {
     console.error(e);
@@ -160,62 +162,131 @@ module.exports.login = async (req, res) => {
       error: e,
       data: null,
       token: null,
-      message: 'something went wrong',
+      message: "something went wrong",
     });
   }
 };
 
-module.exports.logout = async(req, res) => {
+module.exports.logout = async (req, res) => {
   try {
     const token = req.headers.token;
-    if(!token) return res.status(401).json('No token found');
+    if (!token) return res.status(401).json("No token found");
     await userService.deleteToken(token);
-    return res.status(201).json({ error: false, message: 'Successfully logout from this device.' });
+    return res
+      .status(201)
+      .json({ error: false, message: "Successfully logout from this device." });
   } catch (error) {
-    console.log('error', error);
-    res.status(404).json({ error: true, message: 'something went wrong.' });
+    console.log("error", error);
+    res.status(404).json({ error: true, message: "something went wrong." });
   }
 };
 
-module.exports.refreshToken = async(req, res) => {
+module.exports.refreshToken = async (req, res) => {
   try {
     const token = req.headers.token;
     console.log(token);
     // verify token
-    const verified = await jwt.verify(
-      token,
-      process.env.REFRESH_SECRET
-    );
+    const verified = await jwt.verify(token, process.env.REFRESH_SECRET);
 
     if (!verified) {
       return res.status(400).json({
         error: true,
         data: null,
         token: null,
-        message: 'user not authenticated',
+        message: "user not authenticated",
       });
     }
     // extract user email
     const user = await userService.findUserByEmail(verified.email);
-    console.log(user);
+    // console.log(user);
     delete user.password;
     // create new access token
-    const newToken = await jwt.sign({email: user.email}, process.env.JWT_SECRET, {expiresIn: '1h'});
+    const newToken = await jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" }
+    );
     // send new token to user
     return res.status(200).json({ token: newToken, user });
   } catch (error) {
-    console.log('error', error);
-    return res.status(404).json('something went wrong.');
+    console.log("error", error);
+    return res.status(404).json("something went wrong.");
   }
 };
 
-module.exports.getCurrentUser = async(req, res) => {
+module.exports.getCurrentUser = async (req, res) => {
   try {
     const user = await userService.findUserByEmail(req.headers.email);
     delete user.password;
     return res.status(200).json({ user });
+  } catch (effective_date) {
+    console.log(e);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.addTeamMember = async (req, res) => {
+  try {
+    const user = await userService.createTeamMember(req.body);
+    res.status(200).json({
+      user,
+    });
+  } catch (e) {
+    console.log(e);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.deleteTeamMember = async (req, res) => {
+  try {
+    const user = await userService.deleteMember(req.params.tid);
+    res.status(200).json({
+      user,
+    });
+  } catch (e) {
+    console.log(e);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.getTeamMemberList = async (req, res) => {
+  try {
+    const Members = await userService.getTeamMembers();
+
+    res.status(200).json({
+      total: Members.length,
+      Members,
+    });
   } catch (error) {
-    console.log(error); 
-    return res.status(404).json('something went wrong.');
+    console.log(error);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.getTeamMember = async (req, res) => {
+  try {
+    const Members = await userService.getTeamMembers(req.params.pid);
+
+    res.status(200).json({
+      total: Members.length,
+      Members,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.updatePermissions = async (req, res) => {
+  try {
+    const Members = await userService.givePermission(req.body.permissions);
+
+    res.status(200).json({
+      total: Members.length,
+      Members,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(404).json("something went wrong.");
   }
 };

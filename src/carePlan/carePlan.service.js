@@ -15,3 +15,11 @@ module.exports.findCarePlanByName = async (name) => {
 module.exports.findAllCarePlan = async () => {
   return await CarePlan.find();
 };
+
+module.exports.findAllCarePlanTemplate = async () => {
+  return await CarePlan.find({isTemplate: true});
+};
+
+module.exports.deletePlan = async (id) => {
+  return await CarePlan.delete({_id: id});
+};

@@ -24,11 +24,31 @@ module.exports.deleteToken = (token) => {
   return Refresh.findOneAndDelete({token});
 };
 
+module.exports.createTeamMember = (memberInfo) => {
+  return User.create(memberInfo);
+}
+
+module.exports.getTeamMembers = async () => {
+  return await User.find({role: "management"});
+};
+
+module.exports.givePermission = async (permission) => {
+  return await User.findByIdAndUpdate({role: "management"}, {permissions: permission});
+};
+
+module.exports.deleteMember = async (permission) => {
+  return await User.findByIdAndUpdate({role: "management"}, {permissions: permission});
+};
+
+// patient section
 module.exports.findAllPatient = async () => {
   return await User.find({role: "patient"});
 };
 
-// patient section
+module.exports.findPatient = async (pid) => {
+  return await User.findOne({_id: pid});
+}
+
 module.exports.updatePrimaryInsurance = async (pid, insuranceInfo) => {
   return await Patient.findOneAndUpdate({ _id: pid }, {primaryInsurence: insuranceInfo}, {new: true});
 }

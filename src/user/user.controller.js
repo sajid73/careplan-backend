@@ -1,7 +1,6 @@
 const userService = require('./user.service');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
-const verifyController = require('../verify/verify.controller');
 
 module.exports.isAuthenticated = async (req, res, next) => {
   console.log('checking auth', req.headers);
@@ -65,7 +64,7 @@ module.exports.register = async (req, res) => {
     );
     const refresh = await jwt.sign(
       {
-        email: userObj.email,
+        id: userObj._id,
       },
       process.env.REFRESH_SECRET,
     );

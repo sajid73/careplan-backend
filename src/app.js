@@ -5,7 +5,10 @@ require("dotenv").config({ path: `${__dirname}/../.env` });
 
 const usersRouter = require("./routes/users");
 const patientRouter = require("./routes/patients");
-const verifyController = require("./verify/verify.controller");
+const carePlanRouter = require("./routes/carePlan");
+const feeScheduleRouter = require("./routes/feeschedule");
+const globalErrorHandler = require("./utils/globalErrorHandler");
+const AppError = require("./utils/appError");
 require("./db/db");
 
 const app = express();
@@ -24,8 +27,16 @@ app.use(express.urlencoded({ extended: false }));
 // })
 app.use("/users", usersRouter);
 app.use("/patients", patientRouter);
-// app.use("/careplan", patientRouter);
-// app.use("/insurence", patientRouter);
-app.get("/verify/:token", verifyController.verifyUser);
+app.use("/careplan", carePlanRouter);
+app.use("/feeschedule", feeScheduleRouter);
+app.all("*", (req, res, next) => {
+  next(
+    new AppError(
+      `Can't find requested url ${req.originalUrl} on this server. Please try with correct url.`
+    )
+  );
+});
+
+app.use(globalErrorHandler);
 
 module.exports = app;

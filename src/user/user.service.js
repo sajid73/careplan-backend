@@ -23,3 +23,16 @@ module.exports.findToken = (token) => {
 module.exports.deleteToken = (token) => {
   return Refresh.findOneAndDelete({token});
 };
+
+module.exports.findAllPatient = async () => {
+  return await User.find({role: "patient"});
+};
+
+// patient section
+module.exports.updatePrimaryInsurance = async (pid, insuranceInfo) => {
+  return await Patient.findOneAndUpdate({ _id: pid }, {primaryInsurence: insuranceInfo}, {new: true});
+}
+
+module.exports.updateSecondaryInsurance = async (pid, insuranceInfo) => {
+  return await Patient.findOneAndUpdate({ _id: pid }, {secondaryInsurence: insuranceInfo}, {new: true});
+}

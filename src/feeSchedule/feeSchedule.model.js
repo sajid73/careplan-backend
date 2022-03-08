@@ -5,11 +5,21 @@ const feeScheduleSchema = new mongoose.Schema({
     type: String,
     required: [true, "A schedule must have name"]
   },
+  code: {
+    type: String
+  },
   description: {
     type: String,
     required: [true, "A schedule description can not be empty"]
   },
-  case: {
+  category: {
+    type: String
+
+  },
+  discount: {
+    type: Number
+  },
+  caseType: {
     type: String,
     required: [true, "A schedule must have case type"]
   },

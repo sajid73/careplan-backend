@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const carePlanSchema = new mongoose.Schema({
     planName: {
         type: String,
-        required: ["true", "Patient name is requried"],
+        required: [true, "Patient name is requried"],
         trim: true
     },
     stage: {
@@ -13,7 +13,7 @@ const carePlanSchema = new mongoose.Schema({
     },
     visits: {
         type: Number,
-        required: ["true", "Total visits is requried"],
+        required: [true, "Total visits is requried"],
     },
     frequency: {
         fiveperweek: Number,

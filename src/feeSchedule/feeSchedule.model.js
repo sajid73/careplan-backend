@@ -3,19 +3,19 @@ const mongoose = require("mongoose");
 const feeScheduleSchema = new mongoose.Schema({
   scheduleName: {
     type: String,
-    required: ["true", "A schedule must have name"]
+    required: [true, "A schedule must have name"]
   },
   description: {
     type: String,
-    required: ["true", "A schedule description can not be empty"]
+    required: [true, "A schedule description can not be empty"]
   },
   case: {
     type: String,
-    required: ["true", "A schedule must have case type"]
+    required: [true, "A schedule must have case type"]
   },
   amount: {
     type: Number,
-    required: ["true", "A schedule must have amount"]
+    required: [true, "A schedule must have amount"]
   },
   salesTax: {
     type: Boolean,

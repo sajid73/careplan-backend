@@ -108,20 +108,17 @@ const userSchema = new Schema(
       },
     },
     dob: Date,
-    permission: [
+    permissions: [
       {
         type: String,
-        enum: ["administrator", "management", "patient"]
+        enum: ["insurance_tab", "build_care_plan", "fee_schedules", "insurance_tab", "patient", "team-members"]
       }
     ],
     role:
       {
         type: String,
         enum: [
-          "insurance_tab",
-          "build_care_plan",
-          "fee_schedules",
-          "care_plans",
+          "management",
           "administrator",
           "patient"
         ],

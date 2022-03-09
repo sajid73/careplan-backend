@@ -10,15 +10,18 @@ module.exports.isAuthenticated = async (req, res, next) => {
       process.env.JWT_SECRET
     );
 
-    if (!verified) {
+    const currentUser = await findUserByEmail(verified.data.email);
+
+    if (!verified && !currentUser) {
       return res.status(400).json({
         error: true,
         data: null,
         token: null,
-        message: "user not authenticated",
+        message: "user not authenticated or does not exist",
       });
     }
     req.headers.email = verified.data.email;
+    req.user = currentUser;
     next();
   } catch (e) {
     console.error(e);
@@ -41,7 +44,7 @@ const hashPassword = (password, saltRound) => {
 };
 
 module.exports.register = async (req, res) => {
-  // console.log("register user req received..", req.body);
+  console.log("register user req received..", req.body);
   try {
     const { body } = req;
     const saltRound = 10;
@@ -52,6 +55,7 @@ module.exports.register = async (req, res) => {
         .json({ error: true, message: "Email already exists.." });
     body.password = await hashPassword(body.password, saltRound);
     const user = await userService.createUser(body);
+    console.log(user);
     const userObj = JSON.parse(JSON.stringify(user));
     delete userObj.password;
 
@@ -74,7 +78,7 @@ module.exports.register = async (req, res) => {
     const refreshToken = await userService.addToken({ token: refresh });
 
     // send verification code
-    await verifyController.sendVerificationMail(body.email);
+    // await verifyController.sendVerificationMail(body.email);
 
     return res.status(200).json({
       error: false,
@@ -284,6 +288,34 @@ module.exports.updatePermissions = async (req, res) => {
     res.status(200).json({
       total: Members.length,
       Members,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.changePassword = async (req, res) => {
+  try {
+    if(hashPassword(req.body.currentPass) === req.user.password){
+      const newPassword = hashPassword(req.body.newPassword);
+      const Member = await userService.updatePassword(req.user._id, newPassword);
+      res.status(200).json({
+        Member,
+      });
+    }
+  } catch (error) {
+    console.log(error);
+    return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.updateName = async (req, res) => {
+  try {
+    const Member = await userService.updateName(req.user._id, req.body.firstName, req.body.lastName);
+    
+    res.status(200).json({
+      Member,
     });
   } catch (error) {
     console.log(error);

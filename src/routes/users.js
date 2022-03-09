@@ -1,27 +1,38 @@
 const express = require("express");
 const router = express.Router();
-const userController = require("../user/user.controller");
+const {
+  register,
+  login,
+  logout,
+  refreshToken,
+  isAuthenticated,
+  updateName,
+  getTeamMemberList,
+  addTeamMember,
+  updatePermissions,
+  deleteTeamMember,
+  getCurrentUser,
+  changePassword,
+} = require("../user/user.controller");
 
 router.get("/ping", (req, res) => res.send("Server is running"));
-router.post("/register", userController.register);
-router.post("/login", userController.login);
-router.delete("/logout", userController.logout);
-router.get("/refresh", userController.refreshToken);
+router.post("/register", register);
+router.post("/login", login);
+router.delete("/logout", logout);
+router.get("/refresh", refreshToken);
+router.patch("/changepassword", isAuthenticated, changePassword);
+router.patch("/updatename", isAuthenticated, updateName);
 
 router
   .route("/team-member")
-  .all(userController.isAuthenticated)
-  .get(userController.getTeamMemberList)
-  .post(userController.addTeamMember);
+  .all(isAuthenticated)
+  .get(getTeamMemberList)
+  .post(addTeamMember);
 router
   .route("/team-member/:tid")
-  .all(userController.isAuthenticated)
-  .patch(userController.updatePermissions)
-  .delete(userController.deleteTeamMember);
+  .all(isAuthenticated)
+  .patch(updatePermissions)
+  .delete(deleteTeamMember);
 
-router.get(
-  "/me",
-  userController.isAuthenticated,
-  userController.getCurrentUser
-);
+router.get("/me", isAuthenticated, getCurrentUser);
 module.exports = router;

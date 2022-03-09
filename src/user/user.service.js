@@ -56,3 +56,11 @@ module.exports.updatePrimaryInsurance = async (pid, insuranceInfo) => {
 module.exports.updateSecondaryInsurance = async (pid, insuranceInfo) => {
   return await Patient.findOneAndUpdate({ _id: pid }, {secondaryInsurence: insuranceInfo}, {new: true});
 }
+
+module.exports.updatePassword = async (pid, pass) => {
+  return await Patient.findOneAndUpdate({ _id: pid }, {password: pass}, {new: true});
+}
+
+module.exports.updateName = async (pid, firstName, lastName) => {
+  return await Patient.findOneAndUpdate({ _id: pid }, {firstName: firstName, lastName: lastName}, {new: true});
+}

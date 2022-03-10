@@ -1,10 +1,18 @@
 const AppError = require("./appError");
 
-module.exports.protectedTo = (...roles) => {
-    return (req, res, next) => {
-        // if(!roles.include(req.user.role) || req.user.role !== 'administrator') {
-        //     return next(new AppError("You don't have permission to this action", 403));
-        // }
-        next();
+module.exports.protectedTo = (permission) => {
+  return (req, res, next) => {
+    if (
+      req.user.permissions.includes(permission) ||
+      req.user.role === "administrator"
+    ) {
+      next();
+    } else {
+      console.log("checking condition");
+      res.status(403).json({
+        status: "unauthorized",
+        message: "This action is not authorized!",
+      });
     }
-}
+  };
+};

@@ -1,24 +1,29 @@
 const express = require("express");
-const { getTeamMembers, addTeamMember, updateTeamMember, deleteTeamMember } = require("../user/team.controller");
+const {
+  getTeamMembers,
+  addTeamMember,
+  updateTeamMember,
+  deleteTeamMember,
+} = require("../user/team.controller");
+const { isAuthenticated } = require("../user/user.controller");
+const { isLoggedIn } = require("../utils/auth");
+const { protectedTo } = require("../utils/protectedTo");
 const router = express.Router();
 
 // add management authorization middleware
-const demoAuthMiddleware = (next) => next();
-router.get('/', demoAuthMiddleware, getTeamMembers);
+// router.get("/", getTeamMembers);
 // add administrator auth middleware
-router.post('/', demoAuthMiddleware, addTeamMember);
-router.patch('/:id', demoAuthMiddleware, updateTeamMember);
-router.post('/:id', demoAuthMiddleware, deleteTeamMember);
+// router.post("/", addTeamMember);
+// router.patch("/:id", updateTeamMember);
+// router.post("/:id", deleteTeamMember);
 
-module.exports = router;
+router
+  .route("/")
+  .get(isAuthenticated, protectedTo("team-member"), getTeamMembers)
+  .post(addTeamMember);
+router
+  .route("/:tid")
+  .patch(isAuthenticated, protectedTo("team-member"), updateTeamMember)
+  .delete(isAuthenticated, protectedTo("team-member"), deleteTeamMember);
 
-// router
-//   .route("/")
-//   .all(demoAuthMiddleware)
-//   .get(getTeamMemberList)
-//   .post(addTeamMember);
-// router
-//   .route("/team-member/:tid")
-//   .all(isAuthenticated)
-//   .patch(updatePermissions)
-//   .delete(deleteTeamMember);
+  module.exports = router;

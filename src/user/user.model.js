@@ -28,8 +28,7 @@ const userSchema = new Schema(
     password: {
       type: String,
       required: true,
-      trim: true,
-      select: false
+      trim: true
     },
     currentCarePlan: {
       type: mongoose.Schema.ObjectId,
@@ -111,7 +110,7 @@ const userSchema = new Schema(
     permissions: [
       {
         type: String,
-        enum: ["insurance_tab", "build_care_plan", "fee_schedules", "insurance_tab", "patient", "team_members"]
+        enum: ["insurance-tab", "build-care-plan", "fee-schedules", "patient", "team-member"]
       }
     ],
     role:

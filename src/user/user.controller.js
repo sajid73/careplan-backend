@@ -14,7 +14,7 @@ module.exports.isAuthenticated = async (req, res, next) => {
       process.env.JWT_SECRET
     );
 
-    const currentUser = await userService.findUserById(verified.data._id);
+    const currentUser = await userService.findUserById(verified.id);
 
     if (!verified && !currentUser) {
       return res.status(400).json({
@@ -24,9 +24,8 @@ module.exports.isAuthenticated = async (req, res, next) => {
         message: "user not authenticated or does not exist",
       });
     }
-    req.headers._id = verified.data.id;
+    // req.headers._id = verified.id;
     req.user = currentUser;
-    console.log('req.user', req.user);
     next();
   } catch (e) {
     console.error(e);
@@ -104,6 +103,7 @@ const comparePassword = (password, hash) => {
 
 module.exports.login = async (req, res) => {
   try {
+    console.log(req.body)
     const user = await userService.findUserByEmail(req.body.email);
 
     const matchPassword = await comparePassword(
@@ -117,14 +117,6 @@ module.exports.login = async (req, res) => {
         data: null,
         token: null,
         message: "User credentials didn't matched",
-      });
-    }
-    if (!user.isVerified) {
-      return res.status(400).json({
-        error: false,
-        data: null,
-        token: null,
-        message: "User email isn't verified",
       });
     }
 

@@ -53,20 +53,20 @@ module.exports.findPatient = async (pid) => {
 
 // replace patient model with user?
 module.exports.updatePrimaryInsurance = async (pid, insuranceInfo) => {
-  return await Patient.findOneAndUpdate({ _id: pid }, {primaryInsurence: insuranceInfo}, {new: true});
+  return await Patient.findByIdAndUpdate(pid, {primaryInsurence: insuranceInfo}, {new: true});
 }
 
 // replace patient model with user?
 module.exports.updateSecondaryInsurance = async (pid, insuranceInfo) => {
-  return await Patient.findOneAndUpdate({ _id: pid }, {secondaryInsurence: insuranceInfo}, {new: true});
+  return await Patient.findByIdAndUpdate(pid, {secondaryInsurence: insuranceInfo}, {new: true});
 }
 
 // replace patient model with user?
 module.exports.updatePassword = async (pid, password) => {
-  return await User.findOneByIdAndUpdate(pid, { password }, { new: true });
+  return await User.findByIdAndUpdate(pid, { password }, { new: true });
 }
 
 // replace patient model with user?
 module.exports.updateUser = async (id, updates) => {
-  return await Patient.findOneByIdAndUpdate(id, { ...updates }, { new: true });
+  return await Patient.findByIdAndUpdate(id, { ...updates }, { new: true });
 }

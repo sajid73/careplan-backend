@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config({ path: `${__dirname}/../.env` });
 
 const usersRouter = require("./routes/users");
+const teamMemberRouter = require("./routes/teamMember");
 const patientRouter = require("./routes/patients");
 const carePlanRouter = require("./routes/carePlan");
 const feeScheduleRouter = require("./routes/feeschedule");
@@ -26,6 +27,7 @@ app.use(express.urlencoded({ extended: false }));
 //   res.json(req.headers)
 // })
 app.use("/users", usersRouter);
+app.use("/team-member", teamMemberRouter);
 app.use("/patients", patientRouter);
 app.use("/careplan", carePlanRouter);
 app.use("/feeschedule", feeScheduleRouter);

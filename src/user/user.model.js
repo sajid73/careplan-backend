@@ -111,7 +111,7 @@ const userSchema = new Schema(
     permissions: [
       {
         type: String,
-        enum: ["insurance_tab", "build_care_plan", "fee_schedules", "insurance_tab", "patient", "team-members"]
+        enum: ["insurance_tab", "build_care_plan", "fee_schedules", "insurance_tab", "patient", "team_members"]
       }
     ],
     role:

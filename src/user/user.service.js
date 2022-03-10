@@ -8,6 +8,9 @@ module.exports.createUser = (userInfo) => {
 module.exports.findUserByEmail = async(email) => {
   return (await User.findOne({ email: email }));
 };
+module.exports.findUserById = async (id) => {
+  return (await User.findById(id));
+};
 module.exports.verifyUserEmail = (email) => {
   return User.findOneAndUpdate({ email: email }, {isVerified: true}, {new: true});
 };
@@ -24,20 +27,19 @@ module.exports.deleteToken = (token) => {
   return Refresh.findOneAndDelete({token});
 };
 
-module.exports.createTeamMember = (memberInfo) => {
-  return User.create(memberInfo);
-}
-
+// team members
 module.exports.getTeamMembers = async () => {
-  return await User.find({role: "management"});
+  return await User.find({ role: "management" });
 };
 
-module.exports.givePermission = async (permission) => {
-  return await User.findByIdAndUpdate({role: "management"}, {permissions: permission});
+// findByIdAndUpdate
+// remove role, password field
+module.exports.updateTeamMember = async (id, updates) => {
+  return await User.findByIdAndUpdate(id, { ...updates });
 };
 
-module.exports.deleteMember = async (permission) => {
-  return await User.findByIdAndUpdate({role: "management"}, {permissions: permission});
+module.exports.deleteMember = async (id) => {
+  return await User.findByIdAndDelete(id);
 };
 
 // patient section
@@ -49,18 +51,22 @@ module.exports.findPatient = async (pid) => {
   return await User.findOne({_id: pid});
 }
 
+// replace patient model with user?
 module.exports.updatePrimaryInsurance = async (pid, insuranceInfo) => {
   return await Patient.findOneAndUpdate({ _id: pid }, {primaryInsurence: insuranceInfo}, {new: true});
 }
 
+// replace patient model with user?
 module.exports.updateSecondaryInsurance = async (pid, insuranceInfo) => {
   return await Patient.findOneAndUpdate({ _id: pid }, {secondaryInsurence: insuranceInfo}, {new: true});
 }
 
-module.exports.updatePassword = async (pid, pass) => {
-  return await Patient.findOneAndUpdate({ _id: pid }, {password: pass}, {new: true});
+// replace patient model with user?
+module.exports.updatePassword = async (pid, password) => {
+  return await User.findOneByIdAndUpdate(pid, { password }, { new: true });
 }
 
-module.exports.updateName = async (pid, firstName, lastName) => {
-  return await Patient.findOneAndUpdate({ _id: pid }, {firstName: firstName, lastName: lastName}, {new: true});
+// replace patient model with user?
+module.exports.updateUser = async (id, updates) => {
+  return await Patient.findOneByIdAndUpdate(id, { ...updates }, { new: true });
 }

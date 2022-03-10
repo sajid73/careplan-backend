@@ -18,6 +18,7 @@
   * logout - get, logout user (delete token)
   * register - post, register patient only
   * update - patch, update user settings
+  * update-password - post, update user password
 
   * care-plan-template - post, add new care plan template
   * care-plan-template - get, get all care plan template

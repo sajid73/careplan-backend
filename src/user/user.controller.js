@@ -1,7 +1,11 @@
 const userService = require("./user.service");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
+const { hashPassword } = require("./user.utils");
 
+// check jwt token
+// get current user
+// add user id and user to request headers
 module.exports.isAuthenticated = async (req, res, next) => {
   // console.log("checking auth", req.headers);
   try {
@@ -10,7 +14,7 @@ module.exports.isAuthenticated = async (req, res, next) => {
       process.env.JWT_SECRET
     );
 
-    const currentUser = await findUserByEmail(verified.data.email);
+    const currentUser = await userService.findUserById(verified.data._id);
 
     if (!verified && !currentUser) {
       return res.status(400).json({
@@ -20,8 +24,9 @@ module.exports.isAuthenticated = async (req, res, next) => {
         message: "user not authenticated or does not exist",
       });
     }
-    req.headers.email = verified.data.email;
+    req.headers._id = verified.data.id;
     req.user = currentUser;
+    console.log('req.user', req.user);
     next();
   } catch (e) {
     console.error(e);
@@ -32,15 +37,6 @@ module.exports.isAuthenticated = async (req, res, next) => {
       message: "something went wrong",
     });
   }
-};
-
-const hashPassword = (password, saltRound) => {
-  return new Promise((resolve, reject) => {
-    bcrypt.hash(password, saltRound, (err, hash) => {
-      if (err) reject(err);
-      resolve(hash);
-    });
-  });
 };
 
 module.exports.register = async (req, res) => {
@@ -138,7 +134,7 @@ module.exports.login = async (req, res) => {
     // generate access token
     const token = await jwt.sign(
       {
-        data: userObj,
+        id: userObj._id,
       },
       process.env.JWT_SECRET,
       {
@@ -147,7 +143,7 @@ module.exports.login = async (req, res) => {
     );
     const refresh = await jwt.sign(
       {
-        id: userObj.id,
+        id: userObj._id,
       },
       process.env.REFRESH_SECRET
     );
@@ -185,6 +181,7 @@ module.exports.logout = async (req, res) => {
   }
 };
 
+// user response need to modify
 module.exports.refreshToken = async (req, res) => {
   try {
     const token = req.headers.token;
@@ -220,7 +217,7 @@ module.exports.refreshToken = async (req, res) => {
 
 module.exports.getCurrentUser = async (req, res) => {
   try {
-    const user = await userService.findUserByEmail(req.headers.email);
+    const user = await userService.findUserById(req.headers.id);
     delete user.password;
     return res.status(200).json({ user });
   } catch (effective_date) {
@@ -229,77 +226,11 @@ module.exports.getCurrentUser = async (req, res) => {
   }
 };
 
-module.exports.addTeamMember = async (req, res) => {
-  try {
-    const user = await userService.createTeamMember(req.body);
-    res.status(200).json({
-      user,
-    });
-  } catch (e) {
-    console.log(e);
-    return res.status(404).json("something went wrong.");
-  }
-};
-
-module.exports.deleteTeamMember = async (req, res) => {
-  try {
-    const user = await userService.deleteMember(req.params.tid);
-    res.status(200).json({
-      user,
-    });
-  } catch (e) {
-    console.log(e);
-    return res.status(404).json("something went wrong.");
-  }
-};
-
-module.exports.getTeamMemberList = async (req, res) => {
-  try {
-    const Members = await userService.getTeamMembers();
-
-    res.status(200).json({
-      total: Members.length,
-      Members,
-    });
-  } catch (error) {
-    console.log(error);
-    return res.status(404).json("something went wrong.");
-  }
-};
-
-module.exports.getTeamMember = async (req, res) => {
-  try {
-    const Members = await userService.getTeamMembers(req.params.pid);
-
-    res.status(200).json({
-      total: Members.length,
-      Members,
-    });
-  } catch (error) {
-    console.log(error);
-    return res.status(404).json("something went wrong.");
-  }
-};
-
-module.exports.updatePermissions = async (req, res) => {
-  try {
-    const Members = await userService.givePermission(req.body.permissions);
-
-    res.status(200).json({
-      total: Members.length,
-      Members,
-    });
-  } catch (error) {
-    console.log(error);
-    return res.status(404).json("something went wrong.");
-  }
-};
-
 module.exports.changePassword = async (req, res) => {
   try {
-    if(hashPassword(req.body.currentPass) === req.user.password){
-      const newPassword = hashPassword(req.body.newPassword);
-      const Member = await userService.updatePassword(req.user._id, newPassword);
+    if (hashPassword(req.body.currentPass) === req.user.password) {
+      const newPassword = await hashPassword(req.body.newPassword);
+      const Member = await userService.updatePassword(req.headers._id, newPassword);
       res.status(200).json({
         Member,
       });
@@ -310,12 +241,19 @@ module.exports.changePassword = async (req, res) => {
   }
 };
 
-module.exports.updateName = async (req, res) => {
+// always remove role and permissions from req body
+// remove password, __v to response
+module.exports.updateUser = async (req, res) => {
   try {
-    const Member = await userService.updateName(req.user._id, req.body.firstName, req.body.lastName);
-    
+    const updates = req.body;
+    delete updates.role;
+    delete updates.permissions;
+    const updatedUser = await userService.updateName(req.user._id, updates);
+
+    // remove password, __v to response
     res.status(200).json({
-      Member,
+      message: 'Settings updated',
+      user: updatedUser,
     });
   } catch (error) {
     console.log(error);

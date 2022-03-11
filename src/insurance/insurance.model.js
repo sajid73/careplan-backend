@@ -30,6 +30,21 @@ const insuranceSchema = new mongoose.Schema({
         type: Number,
         required: [true, "family deductable met is required"]
     },
+    start_meeting_deductable: Boolean,
+    benefits_based_on: {
+        type: String,
+        enum: ["Benefit Year", "Calendar Year"]
+    },
+    visits_allowed: Number,
+    visits_used: Number,
+    allowed_percentage: Number,
+    amount_max_per_visit: Number,
+    visit_co_pay: Number,
+    exam_co_pay: Number,
+    co_insurance: String,
+    x_ray_coverage: Boolean,
+    x_ray_percent_coverage: Number,
+    x_rays_subject_to_deductable: Boolean,
 });
 
 module.exports = insuranceSchema;

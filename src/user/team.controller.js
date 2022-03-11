@@ -1,3 +1,4 @@
+const { filterData } = require("../utils/resData");
 const userService = require("./user.service");
 const { hashPassword } = require("./user.utils");
 
@@ -17,7 +18,6 @@ module.exports.addTeamMember = async (req, res) => {
 
     const teamMember = await userService.createUser({ firstName, lastName, email, phone, permissions, role: 'management', password });
     res.status(200).json({
-      // teamMember,
       message: 'Team member added.'
     });
   } catch (e) {
@@ -55,14 +55,11 @@ module.exports.getTeamMembers = async (req, res) => {
 // remove password, __v to response
 module.exports.updateTeamMember = async (req, res) => {
   try {
-    console.log("testing update member");
     const updates = req.body;
     delete updates.role;
     delete updates.password;
     delete updates.email;
-    console.log("checking update init")
-    const updatedMember = await userService.updateTeamMember(req.params.tid, updates)
-    console.log("checking update")
+    const updatedMember = await userService.updateTeamMember(req.params.tid, updates, {runValidators: true});
     // remove password, __v to response
     delete updatedMember.password;
     delete updatedMember.__v;

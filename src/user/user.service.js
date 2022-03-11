@@ -29,7 +29,7 @@ module.exports.deleteToken = (token) => {
 
 // team members
 module.exports.getTeamMembers = async () => {
-  return await User.find({ role: "management" });
+  return await User.find({ role: "management" }, { password: 0, createdAt: 0, updatedAt: 0 });
 };
 
 // findByIdAndUpdate

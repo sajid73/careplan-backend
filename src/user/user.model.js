@@ -22,8 +22,7 @@ const userSchema = new Schema(
       trim: true,
     },
     phone: {
-      type: String,
-      required: true,
+      type: String
     },
     password: {
       type: String,

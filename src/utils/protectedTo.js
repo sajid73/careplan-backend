@@ -8,7 +8,6 @@ module.exports.protectedTo = (permission) => {
     ) {
       next();
     } else {
-      console.log("checking condition");
       res.status(403).json({
         status: "unauthorized",
         message: "This action is not authorized!",

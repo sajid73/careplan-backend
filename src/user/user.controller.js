@@ -39,7 +39,7 @@ module.exports.isAuthenticated = async (req, res, next) => {
 };
 
 module.exports.register = async (req, res) => {
-  console.log("register user req received..", req.body);
+  // console.log("register user req received..", req.body);
   try {
     const { body } = req;
     const saltRound = 10;
@@ -49,8 +49,9 @@ module.exports.register = async (req, res) => {
         .status(201)
         .json({ error: true, message: "Email already exists.." });
     body.password = await hashPassword(body.password, saltRound);
+    delete body.role;
+    delete body.permissions;
     const user = await userService.createUser(body);
-    console.log(user);
     const userObj = JSON.parse(JSON.stringify(user));
     delete userObj.password;
 
@@ -103,7 +104,6 @@ const comparePassword = (password, hash) => {
 
 module.exports.login = async (req, res) => {
   try {
-    console.log(req.body)
     const user = await userService.findUserByEmail(req.body.email);
 
     const matchPassword = await comparePassword(
@@ -177,7 +177,7 @@ module.exports.logout = async (req, res) => {
 module.exports.refreshToken = async (req, res) => {
   try {
     const token = req.headers.token;
-    console.log(token);
+    // console.log(token);
     // verify token
     const verified = await jwt.verify(token, process.env.REFRESH_SECRET);
 
@@ -212,7 +212,7 @@ module.exports.getCurrentUser = async (req, res) => {
     const user = await userService.findUserById(req.headers.id);
     delete user.password;
     return res.status(200).json({ user });
-  } catch (effective_date) {
+  } catch (e) {
     console.log(e);
     return res.status(404).json("something went wrong.");
   }
@@ -240,7 +240,7 @@ module.exports.updateUser = async (req, res) => {
     const updates = req.body;
     delete updates.role;
     delete updates.permissions;
-    const updatedUser = await userService.updateName(req.user._id, updates);
+    const updatedUser = await userService.updateName(req.user._id, updates, { runValidators: true });
 
     // remove password, __v to response
     res.status(200).json({

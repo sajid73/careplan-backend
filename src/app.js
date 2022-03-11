@@ -32,7 +32,9 @@ app.use("/patients", patientRouter);
 app.use("/careplan", carePlanRouter);
 app.use("/feeschedule", feeScheduleRouter);
 app.all("*", (req, res, next) => {
-  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
+  res.status(404).json({
+    message: `Can't find ${req.originalUrl} on this server!`
+  })
 });
 
 app.use(globalErrorHandler);

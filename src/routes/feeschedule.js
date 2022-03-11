@@ -5,14 +5,17 @@ const {
   getFeeSchedule,
   allFeeSchedule,
 } = require("../feeSchedule/feeSchedule.controller");
+const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
 const router = express.Router();
 
-router.route("/").post(createFeeSchedule).get(allFeeSchedule);
+router
+  .route("/")
+  .post(isAuthenticated, protectedTo("fee-schedules"), createFeeSchedule)
+  .get(isAuthenticated, protectedTo("fee-schedules"), allFeeSchedule);
 router
   .route("/:fid")
-  .all(protectedTo("management"))
-  .get(getFeeSchedule)
-  .patch(updateFeeSchedule);
+  .get(isAuthenticated, protectedTo("fee-schedules"), getFeeSchedule)
+  .patch(isAuthenticated, protectedTo("fee-schedules"), updateFeeSchedule);
 
 module.exports = router;

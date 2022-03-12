@@ -1,24 +1,32 @@
-# NodeJS Auth App
-## NodeJS, Express, JWT, Mongoose, MongoDB, Bcrypt, Nodemailer
+## API endpoint list
+  * patient - get, all patients.
+  * my-data - get, get current patient data
+  * insurance - post, add insurance by patient
+  * insurance - patch, update insurance by patient
+  * secondary-insurance - post, add secondary insurance by patient
+  * secondary-insurance - patch, update secondary insurance by patient
 
-This a fully functional auth app with user registration, email verification, refresh token to secure and improve user experiences.
+  * team-member - get, get all team members
+  * team-member - post, add new team members
+  * team-member/:id - patch, update team member
+  * team-member/:id - delete, delete team member
 
-## To run this app -
-  -> Clone the repo  
-  -> run `yarn` or `npm i`  
-  -> create a .env file  
-  -> .env example -  
-    APP_NAME= Auth App  
-    DB_URI= mongodburi  
-    jWT_SECRET= jwtsecret  
-    REFRESH_SECRET = refreshsecret  
-    GMAIL_ID = example@gmail.com  
-    GMAIL_PASS = password 
-    BASE_API = api.example.com  
-  -> You need to setup your gmail to use less secure app   
-  -> yarn dev (if you don't have nodemon installed globally, please do it or add as dev dependency)  
-  -> The current access token expire in `1 hour`, if you want more security and won't worry about api call, can limit it to `10 seconds` or as per your choice  
-  -> Currently I have not implemented logout from all devices functionality, but I wish to add it later.  
+  * patient - post, add new patient for management
 
-  Enjoy!  
-  Ishtiak Ahmed  
+
+  * login - post, login user
+  * logout - get, logout user (delete token)
+  * register - post, register patient only
+  * update - patch, update user settings
+  * update-password - post, update user password
+
+  * care-plan-template - post, add new care plan template
+  * care-plan-template - get, get all care plan template
+  * care-plan-template/:id - delete, delete care plan template
+  * care-plan-template/:id - patch, update care plan template
+  
+  * fee-schedule - get, get all schedule 
+  * fee-schedule - post, add new schedule
+  * fee-schedule/:id - delete, delete fee schedule
+  * fee-schedule/:id - patch, update fee schedule
+

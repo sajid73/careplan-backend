@@ -1,21 +1,43 @@
-const express = require('express');
-const logger = require('morgan');
-const cors = require('cors');
-require('dotenv').config({ path: `${__dirname}/../.env` });
+const express = require("express");
+const logger = require("morgan");
+const cors = require("cors");
+require("dotenv").config({ path: `${__dirname}/../.env` });
 
-const usersRouter = require('./routes/users');
-const verifyController = require('./verify/verify.controller');
-require('./db/db');
+const usersRouter = require("./routes/users");
+const teamMemberRouter = require("./routes/teamMember");
+const patientRouter = require("./routes/patients");
+const carePlanRouter = require("./routes/carePlan");
+const feeScheduleRouter = require("./routes/feeschedule");
+const globalErrorHandler = require("./utils/globalErrorHandler");
+const AppError = require("./utils/appError");
+require("./db/db");
 
 const app = express();
 
-console.log('running server on 3005');
-app.use(logger('dev'));
-app.use(cors({ origin: '*' }));
+console.log("running server on 3005");
+app.use(logger("dev"));
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-app.use('/users', usersRouter);
-app.get('/verify/:token', verifyController.verifyUser);
+// app.use('/browser', (req, res) => {
+//   console.log(typeof req.headers["user-agent"]);
+//   console.log(req.header('x-forwarded-for'), 'header')
+//   console.log(req.connection.remoteAddress, 'ip')
+//   res.json(req.headers)
+// })
+console.log('app started')
+app.use("/users", usersRouter);
+app.use("/team-member", teamMemberRouter);
+app.use("/patients", patientRouter);
+app.use("/careplan", carePlanRouter);
+app.use("/fee-schedule", feeScheduleRouter);
+app.all("*", (req, res, next) => {
+  res.status(404).json({
+    message: `Can't find ${req.originalUrl} on this server!`
+  })
+});
+
+app.use(globalErrorHandler);
 
 module.exports = app;

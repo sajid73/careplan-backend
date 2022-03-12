@@ -6,10 +6,13 @@ module.exports.createUser = (userInfo) => {
 };
 
 module.exports.findUserByEmail = async(email) => {
-  return (await User.findOne({ email: email }));
+  return (await User.findOne({ email: email }, { password: 0, createdAt: 0, updatedAt: 0 }));
+};
+module.exports.findRawUser = async (query) => {
+  return (await User.findOne({ ...query }));
 };
 module.exports.findUserById = async (id) => {
-  return (await User.findById(id));
+  return (await User.findById(id, { password: 0, createdAt: 0, updatedAt: 0 }));
 };
 module.exports.verifyUserEmail = (email) => {
   return User.findOneAndUpdate({ email: email }, {isVerified: true}, {new: true});

@@ -12,7 +12,7 @@ const router = express.Router();
 
 router
   .route("/")
-  .get(isAuthenticated, protectedTo("team-member") , getTeamMembers)
+  .get(isAuthenticated, protectedTo("team-member"), getTeamMembers)
   .post(isAuthenticated, protectedTo(), addTeamMember);
 router
   .route("/:tid")

@@ -7,7 +7,7 @@ const { hashPassword } = require("./user.utils");
 // get current user
 // add user id and user to request headers
 module.exports.isAuthenticated = async (req, res, next) => {
-  // console.log("checking auth", req.headers);
+  console.log("checking auth", req.headers);
   try {
     const verified = await jwt.verify(
       req.headers.token,
@@ -24,7 +24,7 @@ module.exports.isAuthenticated = async (req, res, next) => {
         message: "user not authenticated or does not exist",
       });
     }
-    // req.headers._id = verified.id;
+    req.headers.id = verified.id;
     req.user = currentUser;
     next();
   } catch (e) {
@@ -79,8 +79,9 @@ module.exports.register = async (req, res) => {
     return res.status(200).json({
       error: false,
       token,
+      user: userObj,
       refresh: refreshToken.token,
-      message: "registration completed, verify email to confirm.",
+      message: "registration completed.",
     });
   } catch (e) {
     console.error(e);
@@ -103,9 +104,10 @@ const comparePassword = (password, hash) => {
 };
 
 module.exports.login = async (req, res) => {
+  console.log('logging user', req.body);
   try {
-    const user = await userService.findUserByEmail(req.body.email);
-
+    const user = await userService.findRawUser({ email: req.body.email });
+    console.log(user, 'user');
     const matchPassword = await comparePassword(
       req.body.password,
       user.password
@@ -176,7 +178,7 @@ module.exports.logout = async (req, res) => {
 // user response need to modify
 module.exports.refreshToken = async (req, res) => {
   try {
-    const token = req.headers.token;
+    const token = req.headers.refresh;
     // console.log(token);
     // verify token
     const verified = await jwt.verify(token, process.env.REFRESH_SECRET);
@@ -190,9 +192,8 @@ module.exports.refreshToken = async (req, res) => {
       });
     }
     // extract user email
-    const user = await userService.findUserByEmail(verified.email);
-    // console.log(user);
-    delete user.password;
+    const user = await userService.findUserById(verified.id);
+
     // create new access token
     const newToken = await jwt.sign(
       { id: user._id },
@@ -210,7 +211,7 @@ module.exports.refreshToken = async (req, res) => {
 module.exports.getCurrentUser = async (req, res) => {
   try {
     const user = await userService.findUserById(req.headers.id);
-    delete user.password;
+    console.log(user, 'user');
     return res.status(200).json({ user });
   } catch (e) {
     console.log(e);
@@ -222,9 +223,10 @@ module.exports.changePassword = async (req, res) => {
   try {
     if (hashPassword(req.body.currentPass) === req.user.password) {
       const newPassword = await hashPassword(req.body.newPassword);
-      const Member = await userService.updatePassword(req.headers._id, newPassword);
+      const user = await userService.updatePassword(req.headers._id, newPassword);
+      console.log('user data', user);
       res.status(200).json({
-        Member,
+        user,
       });
     }
   } catch (error) {

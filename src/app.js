@@ -30,7 +30,7 @@ app.use("/users", usersRouter);
 app.use("/team-member", teamMemberRouter);
 app.use("/patients", patientRouter);
 app.use("/careplan", carePlanRouter);
-app.use("/feeschedule", feeScheduleRouter);
+app.use("/fee-schedule", feeScheduleRouter);
 app.all("*", (req, res, next) => {
   res.status(404).json({
     message: `Can't find ${req.originalUrl} on this server!`

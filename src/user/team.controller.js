@@ -40,10 +40,10 @@ module.exports.deleteTeamMember = async (req, res) => {
 
 module.exports.getTeamMembers = async (req, res) => {
   try {
-    const Members = await userService.getTeamMembers();
+    const members = await userService.getTeamMembers();
     res.status(200).json({
-      total: Members.length,
-      Members,
+      total: members.length,
+      members,
     });
   } catch (error) {
     console.log(error);
@@ -59,13 +59,17 @@ module.exports.updateTeamMember = async (req, res) => {
     delete updates.role;
     delete updates.password;
     delete updates.email;
-    const updatedMember = await userService.updateTeamMember(req.params.tid, updates, {runValidators: true});
+    const updatedMember = await userService.updateTeamMember(req.params.tid, { ...updates }, { runValidators: true });
+    console.log(updatedMember);
+    const updated = JSON.parse(JSON.stringify(updatedMember))
     // remove password, __v to response
-    delete updatedMember.password;
-    delete updatedMember.__v;
+    delete updated.password;
+    delete updated.__v;
+    delete updated.createdAt;
+    delete updated.updatedAt;
     res.status(200).json({
       message: 'Team members updated',
-      member: updatedMember,
+      member: updated,
     });
   } catch (error) {
     console.log(error);

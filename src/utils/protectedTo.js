@@ -1,5 +1,3 @@
-const AppError = require("./appError");
-
 module.exports.protectedTo = (permission) => {
   return (req, res, next) => {
     if (

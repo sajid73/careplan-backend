@@ -26,6 +26,7 @@ app.use(express.urlencoded({ extended: false }));
 //   console.log(req.connection.remoteAddress, 'ip')
 //   res.json(req.headers)
 // })
+console.log('app started')
 app.use("/users", usersRouter);
 app.use("/team-member", teamMemberRouter);
 app.use("/patients", patientRouter);

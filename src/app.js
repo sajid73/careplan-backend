@@ -9,7 +9,6 @@ const patientRouter = require("./routes/patients");
 const carePlanRouter = require("./routes/carePlan");
 const feeScheduleRouter = require("./routes/feeschedule");
 const globalErrorHandler = require("./utils/globalErrorHandler");
-const AppError = require("./utils/appError");
 require("./db/db");
 
 const app = express();

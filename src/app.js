@@ -8,7 +8,7 @@ const teamMemberRouter = require("./routes/teamMember");
 const patientRouter = require("./routes/patients");
 const carePlanRouter = require("./routes/carePlan");
 const feeScheduleRouter = require("./routes/feeschedule");
-const globalErrorHandler = require("./utils/globalErrorHandler");
+// const globalErrorHandler = require("./utils/globalErrorHandler");
 require("./db/db");
 
 const app = express();
@@ -37,6 +37,6 @@ app.all("*", (req, res, next) => {
   })
 });
 
-app.use(globalErrorHandler);
+// app.use(globalErrorHandler);
 
 module.exports = app;

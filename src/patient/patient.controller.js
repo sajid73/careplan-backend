@@ -23,7 +23,7 @@ module.exports.addNewPatient = async (req, res, next) => {
     const existing = await findPatientByEmail(req.body.email);
     if (existing)
       return res
-        .status(401)
+        .status(409)
         .json({ error: true, message: "Email already exists.." });
     delete req.body.role;
     delete req.body.permissions;

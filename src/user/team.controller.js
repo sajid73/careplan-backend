@@ -18,7 +18,8 @@ module.exports.addTeamMember = async (req, res) => {
 
     const teamMember = await userService.createUser({ firstName, lastName, email, phone, permissions, role: 'management', password });
     res.status(200).json({
-      message: 'Team member added.'
+      message: 'Team member added.',
+      member: teamMember,
     });
   } catch (e) {
     console.log(e);

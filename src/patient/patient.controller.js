@@ -20,7 +20,7 @@ module.exports.getAllPatients = async (req, res, next) => {
 
 module.exports.addNewPatient = async (req, res, next) => {
   try {
-    const exist = await findPatientByEmail(req.body.email);
+    const existing = await findPatientByEmail(req.body.email);
     if (existing)
       return res
         .status(201)

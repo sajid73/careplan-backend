@@ -20,11 +20,13 @@ module.exports.getAllPatients = async (req, res, next) => {
 
 module.exports.addNewPatient = async (req, res, next) => {
   try {
-    const exist = await userService.findPatientByEmail(req.body.email);
+    const exist = await findPatientByEmail(req.body.email);
     if (existing)
       return res
         .status(201)
         .json({ error: true, message: "Email already exists.." });
+    delete req.body.role;
+    delete req.body.permissions;
     const patients = await addPatient(req.body);
     return res.status(200).json({
       patients,

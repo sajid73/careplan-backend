@@ -23,21 +23,20 @@ module.exports.addNewPatient = async (req, res, next) => {
     const existing = await findPatientByEmail(req.body.email);
     if (existing)
       return res
-        .status(201)
+        .status(401)
         .json({ error: true, message: "Email already exists.." });
     delete req.body.role;
     delete req.body.permissions;
-    const patients = await addPatient(req.body);
+    const patient = await addPatient(req.body);
+    delete patient.password;
     return res.status(200).json({
-      patients,
+      patient,
     });
     next();
   } catch (e) {
     console.error(e);
     return res.status(500).json({
       error: e.message,
-      data: null,
-      token: null,
       message: "something went wrong",
     });
   }

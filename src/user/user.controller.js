@@ -221,12 +221,25 @@ module.exports.getCurrentUser = async (req, res) => {
 
 module.exports.changePassword = async (req, res) => {
   try {
-    if (hashPassword(req.body.currentPass) === req.user.password) {
+    const user = await userService.findRawUser({ email: req.user.email });
+    const userId = user._id;
+    const matchPassword = await comparePassword(
+      req.body.currentPass,
+      user.password
+    );
+
+    if (matchPassword) {
+      console.log("password matched!");
       const newPassword = await hashPassword(req.body.newPassword);
-      const user = await userService.updatePassword(req.headers._id, newPassword);
+      console.log("user id", userId);;
+      const user = await userService.updatePassword(userId, newPassword);
       console.log('user data', user);
       res.status(200).json({
-        user,
+        message: "Password update successful"
+      });
+    } else {
+      return res.status(404).json({
+        data: "wrong password"
       });
     }
   } catch (error) {
@@ -242,7 +255,8 @@ module.exports.updateUser = async (req, res) => {
     const updates = req.body;
     delete updates.role;
     delete updates.permissions;
-    const updatedUser = await userService.updateName(req.user._id, updates, { runValidators: true });
+    delete updates.password;
+    const updatedUser = await userService.updateUser(req.user._id, updates, { runValidators: true });
 
     // remove password, __v to response
     res.status(200).json({

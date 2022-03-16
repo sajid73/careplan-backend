@@ -17,6 +17,7 @@ module.exports.addTeamMember = async (req, res) => {
     const password = await hashPassword(req.body.password);
 
     const teamMember = await userService.createUser({ firstName, lastName, email, phone, permissions, role: 'management', password });
+    delete teamMember.password
     res.status(200).json({
       message: 'Team member added.',
       member: teamMember,

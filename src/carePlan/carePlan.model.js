@@ -16,6 +16,10 @@ const carePlanSchema = new mongoose.Schema({
         type: Number,
         required: [true, "Total visits is requried"],
     },
+    months: {
+        type: Number,
+        required: [true, "Total months is requried"],
+    },
     frequency: {
         fiveperweek: Number,
         fourperweek: Number,

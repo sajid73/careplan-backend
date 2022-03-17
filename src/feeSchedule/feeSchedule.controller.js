@@ -55,7 +55,7 @@ module.exports.createFeeSchedule = async (req, res, next) => {
 module.exports.updateFeeSchedule = async (req, res, next) => {
   try {
     const schedule = await FeeSchedule.findByIdAndUpdate(
-      req.params.sid,
+      req.params.fid,
       req.body,
       { new: true, runValidators: true }
     );

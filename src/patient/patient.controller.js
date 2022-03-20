@@ -1,5 +1,8 @@
 const { findAllPatient, updatePrimaryInsurance, updateSecondaryInsurance, addPatient, findPatientByEmail } = require("./patient.service");
 
+const insuranceService = require('../insurance/insurance.service');
+const { updateUser, findUserById } = require("../user/user.service");
+
 module.exports.getAllPatients = async (req, res, next) => {
   try {
     const patients = await findAllPatient();
@@ -41,6 +44,27 @@ module.exports.addNewPatient = async (req, res, next) => {
     });
   }
 };
+
+module.exports.addPrimaryInsurance = async (req, res) => {
+  try {
+    const { primary } = req.body
+    const { primaryInsurance } = req.user;
+    if (primaryInsurance) return res.status(401).json({
+      message: "Already has a primary insurance",
+    });
+    const saveInsurance = await insuranceService.saveInsurance({ ...primary, userId: req.headers.id })
+    return res.status(201).json({
+      message: 'Insurance added',
+      primary: saveInsurance,
+    })
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({
+      error: e.message,
+      message: "request failed",
+    });
+  }
+}
 
 module.exports.primaryInsurance = async (req, res) => {
   try {

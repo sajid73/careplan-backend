@@ -4,6 +4,7 @@ const {
   primaryInsurance,
   secondaryInsurance,
   addNewPatient,
+  addPrimaryInsurance,
 } = require("../patient/patient.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
@@ -17,6 +18,9 @@ router.patch(
   protectedTo("patient", "insurance-tab"),
   primaryInsurance
 );
+
+router.post('/primary-insurance', isAuthenticated, addPrimaryInsurance);
+
 router.patch(
   "/secondaryinsurance/:pid",
   isAuthenticated,

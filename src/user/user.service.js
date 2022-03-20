@@ -71,5 +71,6 @@ module.exports.updatePassword = async (pid, password) => {
 
 // replace patient model with user?
 module.exports.updateUser = async (id, updates) => {
-  return await User.findByIdAndUpdate(id, { ...updates }, { new: true });
+  console.log('updating user...', updates);
+  return await User.findByIdAndUpdate(id, { updates }, { new: true });
 }

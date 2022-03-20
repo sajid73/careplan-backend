@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const insuranceSchema = new mongoose.Schema({
+    userId: { type: String, required: true },
     company: {
         type: String,
         required: [true, "Company name is required"],
@@ -12,7 +13,7 @@ const insuranceSchema = new mongoose.Schema({
     },
     expiration_date: {
         type: Date,
-        required: [true, "Effective date is required"]
+        required: [true, "Expiration date is required"]
     },
     individual_deductable: {
         type: Number,
@@ -34,23 +35,26 @@ const insuranceSchema = new mongoose.Schema({
         type: String,
         default: 'n/a',
     },
-    benefits_based_on: {
-        type: String,
-        enum: ["Benefit Year", "Calendar Year"]
+    benefitsBase: {
+        type: { type: String, required: [true, 'Benefits based on required.'] },
+        date: { type: Date }
     },
     visits_allowed: Number,
     visits_used: Number,
     allowed_percentage: Number,
-    amount_max_per_visit: Number,
+    amount_max_per_visit: { type: Number, default: undefined },
     visit_co_pay: Number,
     exam_co_pay: Number,
-    co_insurance: String,
+    co_insurance: Number,
     x_ray_coverage: {
         type: String,
         default: 'n/a',
     },
     x_ray_percent_coverage: Number,
-    x_rays_subject_to_deductable: Boolean,
+    x_rays_subject_to_deductable: {
+        type: String,
+        default: 'no'
+    },
 });
 
-module.exports = insuranceSchema;
+module.exports = mongoose.model("Insurance", insuranceSchema);

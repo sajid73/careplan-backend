@@ -41,34 +41,59 @@ const userSchema = new Schema(
     ],
     primaryInsurence: {
       type: {
+        userId: { type: String, required: true },
         company: {
           type: String,
           required: [true, "Company name is required"],
-          trim: true,
+          trim: true
         },
         effective_date: {
           type: Date,
-          required: [true, "Effective date is required"],
+          required: [true, "Effective date is required"]
         },
         expiration_date: {
           type: Date,
-          required: [true, "Effective date is required"],
+          required: [true, "Expiration date is required"]
         },
         individual_deductable: {
           type: Number,
-          required: [true, "individual deductable is required"],
+          required: [true, "individual deductable is required"]
         },
         individual_deductable_Met: {
           type: Number,
-          required: [true, "individual deductable met is required"],
+          required: [true, "individual deductable met is required"]
         },
         family_deductable: {
           type: Number,
-          required: [true, "family deductable is required"],
+          required: [true, "family deductable is required"]
         },
         family_deductable_Met: {
           type: Number,
-          required: [true, "family deductable met is required"],
+          required: [true, "family deductable met is required"]
+        },
+        start_meeting_deductable: {
+          type: String,
+          default: 'n/a',
+        },
+        benefitsBase: {
+          type: { type: String, required: [true, 'Benefits based on required.'] },
+          date: { type: Date }
+        },
+        visits_allowed: Number,
+        visits_used: Number,
+        allowed_percentage: Number,
+        amount_max_per_visit: { type: Number, default: undefined },
+        visit_co_pay: Number,
+        exam_co_pay: Number,
+        co_insurance: Number,
+        x_ray_coverage: {
+          type: String,
+          default: 'n/a',
+        },
+        x_ray_percent_coverage: Number,
+        x_rays_subject_to_deductable: {
+          type: String,
+          default: 'no'
         },
       },
     },

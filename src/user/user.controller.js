@@ -2,6 +2,7 @@ const userService = require("./user.service");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const { hashPassword } = require("./user.utils");
+const { findInsuranceByUserId } = require("../insurance/insurance.service");
 
 // check jwt token
 // get current user
@@ -123,6 +124,11 @@ module.exports.login = async (req, res) => {
     }
 
     const userObj = JSON.parse(JSON.stringify(user));
+    let primary;
+    if (userObj.role === 'patient') {
+      const primaryInsurance = await findInsuranceByUserId(userObj._id);
+      if (primaryInsurance) primary = primaryInsurance
+    }
     delete userObj.password;
 
     // generate access token
@@ -147,6 +153,7 @@ module.exports.login = async (req, res) => {
       error: false,
       user: userObj,
       token: token,
+      primary,
       refresh: refreshToken.token,
       message: "login successful",
     });
@@ -201,7 +208,12 @@ module.exports.refreshToken = async (req, res) => {
       { expiresIn: "1h" }
     );
     // send new token to user
-    return res.status(200).json({ token: newToken, user });
+    let primary;
+    if (user.role === 'patient') {
+      const primaryInsurance = await findInsuranceByUserId(user._id);
+      if (primaryInsurance) primary = primaryInsurance
+    }
+    return res.status(200).json({ token: newToken, user, primary });
   } catch (error) {
     console.log("error", error);
     return res.status(404).json("something went wrong.");

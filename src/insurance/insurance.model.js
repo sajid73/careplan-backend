@@ -2,6 +2,10 @@ const mongoose = require('mongoose');
 
 const insuranceSchema = new mongoose.Schema({
     userId: { type: String, required: true },
+    insuranceType: {
+        type: String,
+        enum: ["primary", "secondary"],
+    },
     company: {
         type: String,
         required: [true, "Company name is required"],

@@ -52,6 +52,7 @@ module.exports.register = async (req, res) => {
     body.password = await hashPassword(body.password, saltRound);
     delete body.role;
     delete body.permissions;
+    body.permissions = ["patient"];
     const user = await userService.createUser(body);
     const userObj = JSON.parse(JSON.stringify(user));
     delete userObj.password;

@@ -72,7 +72,9 @@ module.exports.primaryInsurance = async (req, res) => {
     delete updates.role;
     delete updates.password;
     delete updates.email;
-    const patient = await updatePrimaryInsurance(req.params.pid, updates);
+    console.log(updates);
+    const patient = await updatePrimaryInsurance(req.params.pid, updates.primaryInsurance);
+    console.log(patient);
     res.status(200).json({
       patient
     });
@@ -93,7 +95,7 @@ module.exports.secondaryInsurance = async (req, res, next) => {
     delete updates.role;
     delete updates.password;
     delete updates.email;
-    const patient = await updateSecondaryInsurance(req.params.pid, updates);
+    const patient = await updateSecondaryInsurance(req.params.pid, updates.secondaryInsurance);
     res.status(200).json({
       patient
     })

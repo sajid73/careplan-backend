@@ -39,9 +39,8 @@ const userSchema = new Schema(
         ref: "CarePlan",
       },
     ],
-    primaryInsurence: {
+    primaryInsurance: {
       type: {
-        userId: { type: String, required: true },
         company: {
           type: String,
           required: [true, "Company name is required"],
@@ -97,7 +96,7 @@ const userSchema = new Schema(
         },
       },
     },
-    secondaryInsurence: {
+    secondaryInsurance: {
       type: {
         company: {
           type: String,

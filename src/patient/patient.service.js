@@ -13,9 +13,9 @@ module.exports.findAllPatient = async () => {
 };
 
 module.exports.updatePrimaryInsurance = async (pid, primaryInsurance) => {
-  return await Patient.findByIdAndUpdate(pid, { primaryInsurance }, { runvalidator: true, new: true});
+  return await Patient.findByIdAndUpdate(pid, { primaryInsurance }, { runvalidators: true, new: true});
 };
 
 module.exports.updateSecondaryInsurance = async (pid, secondaryInsurance) => {
-  return await Patient.findByIdAndUpdate(pid, { secondaryInsurance }, { runvalidator: true, new: true});
+  return await Patient.findByIdAndUpdate(pid, { secondaryInsurance }, { runvalidators: true, new: true});
 };

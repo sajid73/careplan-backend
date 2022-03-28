@@ -60,6 +60,6 @@ const carePlanTypeSchema = new mongoose.Schema(
   }
 );
 
-const CarePlanType = mongoose.model("careplan", carePlanTypeSchema);
+const CarePlanType = mongoose.model("careplantype", carePlanTypeSchema);
 
 module.exports = CarePlanType;

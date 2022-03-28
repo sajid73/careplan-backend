@@ -1,7 +1,7 @@
-const Exams = require("./exams.model")
+const Exams = require("./exams.model");
 
 module.exports.createNewExam = async (examinfo) => {
-  return await Exams.create(examinfo, { runvalidator: true });
+  return await Exams.create(examinfo);
 };
 
 module.exports.getAllExams = async () => {
@@ -9,13 +9,17 @@ module.exports.getAllExams = async () => {
 };
 
 module.exports.getExam = async (code) => {
-  return await Exams.findOne({ code });
+  return await Exams.findOne(code);
 };
 
 module.exports.updateExam = async (eid, code) => {
   return await Exams.findByIdAndUpdate(
     eid,
-    { code },
+    code,
     { runValidators: true, new: true }
   );
+};
+
+module.exports.deleteExam = async (aid) => {
+  return await Exams.findByIdAndDelete(aid);
 };

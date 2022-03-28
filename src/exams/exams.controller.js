@@ -3,6 +3,7 @@ const {
   getAllExams,
   getExam,
   updateExam,
+  deleteExam,
 } = require("./exams.service");
 
 module.exports.createExam = async (req, res) => {
@@ -71,5 +72,23 @@ module.exports.examUpdate = async (req, res) => {
       data: null,
       message: "Cann't update exam!",
     });
+  }
+};
+
+module.exports.deleteAExam = async (req, res) => {
+  try {
+    const exam = await deleteExam(req.params.id);
+
+    res.status(200).json({
+      status: "success",
+      exam,
+    });
+  } catch (err) {
+    res.status(404).json({
+      error: err.message,
+      data: null,
+      message: "Cann't delete exam!",
+    });
+    console.log(err);
   }
 };

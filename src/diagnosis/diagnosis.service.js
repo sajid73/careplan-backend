@@ -19,3 +19,7 @@ module.exports.updateDiagnosis = async (id, code) => {
     { runValidators: true, new: true }
   );
 };
+
+module.exports.deleteDiagnosis = async (id) => {
+  return await Diagnosis.findByIdAndDelete(id);
+};

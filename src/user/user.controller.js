@@ -106,10 +106,8 @@ const comparePassword = (password, hash) => {
 };
 
 module.exports.login = async (req, res) => {
-  console.log('logging user', req.body);
   try {
     const user = await userService.findRawUser({ email: req.body.email });
-    console.log(user, 'user');
     const matchPassword = await comparePassword(
       req.body.password,
       user.password
@@ -242,11 +240,8 @@ module.exports.changePassword = async (req, res) => {
     );
 
     if (matchPassword) {
-      console.log("password matched!");
       const newPassword = await hashPassword(req.body.newPassword);
-      console.log("user id", userId);;
       const user = await userService.updatePassword(userId, newPassword);
-      console.log('user data', user);
       res.status(200).json({
         message: "Password update successful"
       });

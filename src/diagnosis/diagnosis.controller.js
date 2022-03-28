@@ -3,6 +3,7 @@ const {
   getAllDiagnosis,
   getDiagnosis,
   updateDiagnosis,
+  deleteDiagnosis,
 } = require("./diagnosis.service");
 
 module.exports.createDiagnosis = async (req, res) => {
@@ -73,3 +74,20 @@ module.exports.diagnosisUpdate = async (req, res) => {
         });
       }
 }
+module.exports.deleteOneDiagnosis = async (req, res) => {
+  try {
+    const diagnosis = await deleteDiagnosis(req.params.id);
+
+    res.status(200).json({
+      status: "success",
+      diagnosis,
+    });
+  } catch (err) {
+    res.status(404).json({
+      error: err.message,
+      data: null,
+      message: "Cann't delete Diagnosis!",
+    });
+    console.log(err);
+  }
+};

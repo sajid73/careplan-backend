@@ -8,7 +8,10 @@ const teamMemberRouter = require("./routes/teamMember");
 const patientRouter = require("./routes/patients");
 const carePlanRouter = require("./routes/carePlan");
 const feeScheduleRouter = require("./routes/feeschedule");
-// const globalErrorHandler = require("./utils/globalErrorHandler");
+const addons = require("./routes/addOns");
+const exam = require("./routes/exams");
+const therapy = require("./routes/therapies");
+
 require("./db/db");
 
 const app = express();
@@ -25,18 +28,20 @@ app.use(express.urlencoded({ extended: false }));
 //   console.log(req.connection.remoteAddress, 'ip')
 //   res.json(req.headers)
 // })
-console.log('app started')
+console.log("app started");
 app.use("/users", usersRouter);
 app.use("/team-member", teamMemberRouter);
 app.use("/patients", patientRouter);
 app.use("/careplan", carePlanRouter);
 app.use("/fee-schedule", feeScheduleRouter);
+app.use("/addons", addons);
+app.use("/exams", exam);
+app.use("/therapies", therapy);
+
 app.all("*", (req, res, next) => {
   res.status(404).json({
-    message: `Can't find ${req.originalUrl} on this server!`
-  })
+    message: `Can't find ${req.originalUrl} on this server!`,
+  });
 });
-
-// app.use(globalErrorHandler);
 
 module.exports = app;

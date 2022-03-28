@@ -3,6 +3,7 @@ const {
   getAllAddons,
   getAddons,
   updateAddons,
+  deleteAddons
 } = require("./addons.service");
 
 module.exports.createAddon = async (req, res) => {
@@ -19,6 +20,7 @@ module.exports.createAddon = async (req, res) => {
       data: null,
       message: "Cann't create addons!",
     });
+    console.log(err)
   }
 };
 
@@ -41,8 +43,7 @@ module.exports.getAddonsList = async (req, res) => {
 
 module.exports.getaAddOn = async (req, res) => {
   try {
-    const { code } = req.body;
-    const addOns = await getAddons(code);
+    const addOns = await getAddons(req.params.id);
 
     res.status(200).json({
       status: "success",
@@ -71,5 +72,23 @@ module.exports.addonsUpdate = async (req, res) => {
       data: null,
       message: "Cann't update addOns!",
     });
+  }
+};
+
+module.exports.deleteExistingAddon = async (req, res) => {
+  try {
+    const addons = await deleteAddons(req.params.id);
+
+    res.status(200).json({
+      status: "success",
+      addons,
+    });
+  } catch (err) {
+    res.status(404).json({
+      error: err.message,
+      data: null,
+      message: "Cann't delete addOns!",
+    });
+    console.log(err);
   }
 };

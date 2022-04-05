@@ -13,7 +13,7 @@ const router = express.Router();
 router
   .route("/template")
   .get(isAuthenticated, protectedTo("build-care-plan"), getAllCarePlan)
-  .post(isAuthenticated, protectedTo("build-care-plan"), createCarePlan);
+  .post(isAuthenticated, createCarePlan);
 
 router
   .route("/:careid")

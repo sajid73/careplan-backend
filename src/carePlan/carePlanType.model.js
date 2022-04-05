@@ -10,7 +10,7 @@ const carePlanTypeSchema = new mongoose.Schema(
     },
     stage: {
       type: String,
-      enum: ["Initial Intensive", "Corrective"],
+      enum: ["Initial Intensive Care", "Corrective Care", "Wellness Care"],
       default: "Initial Intensive",
     },
     visits: {

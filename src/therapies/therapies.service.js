@@ -21,5 +21,5 @@ module.exports.updateTherapy = async (tid, code) => {
 };
 
 module.exports.deleteTherapy = async (id) => {
-  return await AddOns.findByIdAndDelete(id);
+  return await Therapy.findByIdAndDelete(id);
 };

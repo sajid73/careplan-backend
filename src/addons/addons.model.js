@@ -17,10 +17,8 @@ const addonsSchema = new mongoose.Schema(
       required: [true, "A addon cost is required"],
     },
     companyCost: {
-      type: {
-        red: Number,
-        blue: Number,
-      }
+      type: Map,
+      of: Number,
     }
   },
   {

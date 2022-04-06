@@ -16,10 +16,8 @@ const examSchema = new mongoose.Schema(
       required: [true, "A exam cost is required"],
     },
     companyCost: {
-      type: {
-        red: Number,
-        blue: Number,
-      },
+      type: Map,
+      of: Number,
     },
   },
   {

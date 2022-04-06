@@ -7,3 +7,5 @@
 
 [✅] add permissions auth in managements apis (a middleware named "protectedTo" exist for securing api);
 [✅] update global error handler
+[ ] Update fee schedule model (enum value for case type)
+[ ] 

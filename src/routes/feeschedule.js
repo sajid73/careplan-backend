@@ -12,7 +12,7 @@ const router = express.Router();
 router
   .route("/")
   .post(isAuthenticated, protectedTo("fee-schedules"), createFeeSchedule)
-  .get(isAuthenticated, protectedTo("fee-schedules"), allFeeSchedule);
+  .get(isAuthenticated, allFeeSchedule);
 router
   .route("/:fid")
   .get(isAuthenticated, protectedTo("fee-schedules"), getFeeSchedule)

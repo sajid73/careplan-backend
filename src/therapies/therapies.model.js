@@ -15,6 +15,12 @@ const therapiesSchema = new mongoose.Schema(
       type: Number,
       required: [true, "A therapy cost is required"],
     },
+    companyCost: {
+      type: {
+        red: Number,
+        blue: Number,
+      }
+    }
   },
   {
     timestamps: true,

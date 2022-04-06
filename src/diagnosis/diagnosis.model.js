@@ -14,6 +14,12 @@ const diagnosisSchema = new mongoose.Schema({
     type: Number,
     required: [true, "A diagnosis cost is required"],
   },
+  companyCost: {
+    type: {
+      red: Number,
+      blue: Number,
+    }
+  }
 });
 
 const Diagnosis = mongoose.model("diagnosis", diagnosisSchema);

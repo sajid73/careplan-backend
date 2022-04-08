@@ -6,9 +6,20 @@ const {
   deleteCarePlan,
   updateCarePlan,
 } = require("../carePlan/carePlan.controller");
+const {
+  createCarePlanType,
+  getAllCarePlanType,
+  getCarePlanTypeBySOC,
+} = require("../carePlanType/carePlanType.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
 const router = express.Router();
+
+router
+  .route("/type")
+  .post(isAuthenticated, createCarePlanType)
+  .get(isAuthenticated, getAllCarePlanType)
+  .get(isAuthenticated, getCarePlanTypeBySOC)
 
 router
   .route("/template")

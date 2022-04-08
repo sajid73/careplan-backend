@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 const feeSchedule = require("../feeSchedule/feeSchedule.model");
-const CarePlanType = require("./carePlanType.model");
+const CarePlanType = require("../carePlanType/carePlanType.model");
 
 const carePlanSchema = new mongoose.Schema(
   {

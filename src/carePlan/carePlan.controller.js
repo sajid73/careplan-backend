@@ -67,9 +67,7 @@ module.exports.createCarePlan = async (req, res) => {
 
     res.status(201).json({
       status: "success",
-      plan: {
-        newPlan,
-      },
+      newPlan
     });
   } catch (err) {
     res.status(404).json({
@@ -87,16 +85,14 @@ module.exports.updateCarePlan = async (req, res) => {
 
     res.status(201).json({
       status: "success",
-      plan: {
-        newPlan,
-      },
+      newPlan
     });
   } catch (err) {
     res.status(404).json({
       error: err.message,
       data: null,
       token: null,
-      message: "Cann't create!",
+      message: "Cann't update!",
     });
   }
 };
@@ -106,14 +102,15 @@ module.exports.deleteCarePlan = async (req, res) => {
     const newPlan = await deletePlan(req.params.careid);
 
     res.status(200).json({
-      status: "success"
+      status: "success",
+      newPlan
     });
   } catch (err) {
     res.status(404).json({
       error: err.message,
       data: null,
       token: null,
-      message: "Cann't create!",
+      message: "Cann't delete!",
     });
   }
 };

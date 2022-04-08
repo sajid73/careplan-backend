@@ -8,9 +8,14 @@ const carePlanTypeSchema = new mongoose.Schema(
       trim: true,
       unique: true,
     },
-    stage: {
+    stageOfCare: {
       type: String,
-      enum: ["Initial Intensive Care", "Corrective Care", "Wellness Care"],
+      enum: [
+        "Initial Intensive Care",
+        "Corrective Care",
+        "Wellness Care",
+        "Maintenance Care",
+      ],
       default: "Initial Intensive",
     },
     visits: {
@@ -31,27 +36,48 @@ const carePlanTypeSchema = new mongoose.Schema(
     },
     adjustments: {
       code: Number,
+      cost: Number,
       qty: Number,
+      companyCost: {
+        type: Map,
+        of: Number,
+      },
     },
     exams: {
       code: Number,
+      cost: Number,
       qty: Number,
+      companyCost: {
+        type: Map,
+        of: Number,
+      },
     },
     xrays: {
       code: Number,
+      cost: Number,
       qty: Number,
+      companyCost: {
+        type: Map,
+        of: Number,
+      },
     },
     therapies: {
       code: Number,
+      cost: Number,
       qty: Number,
+      companyCost: {
+        type: Map,
+        of: Number,
+      },
     },
     addon: {
-      name: String,
+      code: Number,
+      cost: Number,
       qty: Number,
-    },
-    isTemplate: {
-      type: Boolean,
-      select: false,
+      companyCost: {
+        type: Map,
+        of: Number,
+      },
     },
   },
   {

@@ -10,7 +10,7 @@ router
   .all(isAuthenticated)
   .route("/")
   .get(getExamList)
-  .post(isAuthenticated, createExam);
+  .post(isAuthenticated, protectedTo(), createExam);
 
 router
   .route("/:id")

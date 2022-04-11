@@ -1,4 +1,9 @@
 const mongoose = require("mongoose");
+const feeSchedule = require("../feeSchedule/feeSchedule.model");
+const exam = require("../exams/exams.model");
+const xray = require("../xrays/xray.model");
+const therapies = require("../therapies/therapies.model");
+const addons = require("../addons/addons.model");
 
 const carePlanTypeSchema = new mongoose.Schema(
   {
@@ -8,7 +13,7 @@ const carePlanTypeSchema = new mongoose.Schema(
       trim: true,
       unique: true,
     },
-    stageOfCare: {
+    stage: {
       type: String,
       enum: [
         "Initial Intensive Care",
@@ -16,7 +21,7 @@ const carePlanTypeSchema = new mongoose.Schema(
         "Wellness Care",
         "Maintenance Care",
       ],
-      default: "Initial Intensive",
+      default: "Initial Intensive Care",
     },
     visits: {
       type: Number,
@@ -35,50 +40,50 @@ const carePlanTypeSchema = new mongoose.Schema(
       everyperweek: Number,
     },
     adjustments: {
-      code: Number,
-      cost: Number,
-      qty: Number,
-      companyCost: {
-        type: Map,
-        of: Number,
+      caseType: String,
+      feeSchedule: {
+        type: mongoose.Schema.ObjectId,
+        ref: "feeSchedule",
       },
-    },
-    exams: {
-      code: Number,
-      cost: Number,
       qty: Number,
-      companyCost: {
-        type: Map,
-        of: Number,
-      },
     },
-    xrays: {
-      code: Number,
-      cost: Number,
-      qty: Number,
-      companyCost: {
-        type: Map,
-        of: Number,
+    exams: [
+      {
+        exam: {
+          type: mongoose.Schema.ObjectId,
+          ref: "exam",
+        },
+        qty: Number,
       },
-    },
-    therapies: {
-      code: Number,
-      cost: Number,
-      qty: Number,
-      companyCost: {
-        type: Map,
-        of: Number,
+    ],
+    xrays: [
+      {
+        xray: {
+          type: mongoose.Schema.ObjectId,
+          ref: "xray",
+        },
+        qty: Number,
       },
-    },
-    addon: {
-      code: Number,
-      cost: Number,
-      qty: Number,
-      companyCost: {
-        type: Map,
-        of: Number,
+    ],
+    therapies: [
+      {
+        therapy: {
+          type: mongoose.Schema.ObjectId,
+          ref: "therapies",
+        },
+        qty: Number,
       },
-    },
+    ],
+    addon: [
+      {
+        addons: {
+          type: mongoose.Schema.ObjectId,
+          ref: "addons",
+        },
+        qty: Number,
+      },
+    ],
+
   },
   {
     toJSON: { virtuals: true },

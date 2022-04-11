@@ -12,9 +12,7 @@ module.exports.getAllCarePlanType = async (req, res) => {
     const plansType = await findAllCarePlanType();
     res.status(200).json({
       total: plansType.length,
-      data: {
-        plansType,
-      },
+      plansType
     });
   } catch (err) {
     console.log(err);
@@ -47,6 +45,7 @@ module.exports.getCarePlanType = async (req, res) => {
 
 module.exports.createCarePlanType = async (req, res) => {
   try {
+    console.log(req.body)
     const newPlan = await createAnewCarePlanType(req.body);
 
     res.status(201).json({

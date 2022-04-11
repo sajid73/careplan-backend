@@ -23,9 +23,13 @@ const feeScheduleSchema = new mongoose.Schema(
       type: String,
       required: [true, "A schedule must have case type"],
     },
-    amount: {
+    cost: {
       type: Number,
-      required: [true, "A schedule must have amount"],
+      required: [true, "A schedule must have cost"],
+    },
+    companyCost: {
+      type: Map,
+      of: Number,
     },
     salesTax: {
       type: Boolean,

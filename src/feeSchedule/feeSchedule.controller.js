@@ -4,7 +4,6 @@ module.exports.allFeeSchedule = async (req, res, next) => {
   try {
     const schedules = await FeeSchedule.find();
     res.status(200).json({
-        length: schedules.length,
       schedules,
     });
   } catch (e) {

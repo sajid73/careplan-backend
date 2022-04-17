@@ -5,6 +5,7 @@ const {
   updatePlanType,
   deletePlanType,
   findCarePlanTypeBySOC,
+  findCarePlanTypeByID
 } = require("./carePlanType.service");
 
 module.exports.getAllCarePlanType = async (req, res) => {
@@ -28,6 +29,24 @@ module.exports.getAllCarePlanType = async (req, res) => {
 module.exports.getCarePlanType = async (req, res) => {
   try {
     const plan = await findCarePlanTypeByName(req.body);
+    res.status(200).json({
+      data: {
+        plan,
+      },
+    });
+  } catch (err) {
+    res.status(404).json({
+      error: err.message,
+      data: null,
+      token: null,
+      message: "Not found",
+    });
+  }
+};
+
+module.exports.getCarePlanTypeByID = async (req, res) => {
+  try {
+    const plan = await findCarePlanTypeByID(req.params.careid);
     res.status(200).json({
       data: {
         plan,
@@ -87,7 +106,7 @@ module.exports.deleteCarePlanType = async (req, res) => {
 
     res.status(200).json({
       status: "success",
-      newPlan,
+      data: null
     });
   } catch (err) {
     res.status(404).json({

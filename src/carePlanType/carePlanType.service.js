@@ -12,6 +12,10 @@ module.exports.findCarePlanTypeByName = async (name) => {
   return await CarePlanType.findOne({ stageOfCare: name });
 };
 
+module.exports.findCarePlanTypeByID = async (id) => {
+  return await CarePlanType.findById(id);
+}
+
 module.exports.findCarePlanTypeBySOC = async (name) => {
   return await CarePlanType.findOne({ s: name });
 };

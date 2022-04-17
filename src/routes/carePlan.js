@@ -10,6 +10,9 @@ const {
   createCarePlanType,
   getAllCarePlanType,
   getCarePlanTypeBySOC,
+  updateCarePlanType,
+  deleteCarePlanType,
+  getCarePlanTypeByID
 } = require("../carePlanType/carePlanType.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
@@ -20,6 +23,12 @@ router
   .post(isAuthenticated, createCarePlanType)
   .get(isAuthenticated, getAllCarePlanType)
   .get(isAuthenticated, getCarePlanTypeBySOC)
+
+router
+  .route("/type/:careid")
+  .get(isAuthenticated, getCarePlanTypeByID)
+  .patch(isAuthenticated, updateCarePlanType)
+  .delete(isAuthenticated, deleteCarePlanType)
 
 router
   .route("/template")

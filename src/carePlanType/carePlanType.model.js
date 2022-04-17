@@ -47,45 +47,27 @@ const carePlanTypeSchema = new mongoose.Schema(
       },
       qty: Number,
     },
-    exams: [
-      {
-        exam: {
-          type: mongoose.Schema.ObjectId,
-          ref: "exam",
-        },
-        qty: Number,
-      },
-    ],
-    xrays: [
-      {
-        xray: {
-          type: mongoose.Schema.ObjectId,
-          ref: "xray",
-        },
-        qty: Number,
-      },
-    ],
-    therapies: [
-      {
-        therapy: {
-          type: mongoose.Schema.ObjectId,
-          ref: "therapies",
-        },
-        qty: Number,
-      },
-    ],
-    addon: [
-      {
-        addons: {
-          type: mongoose.Schema.ObjectId,
-          ref: "addons",
-        },
-        qty: Number,
-      },
-    ],
+    addons: {
+      type: Map,
+      of: Object,
+    },
+    exams: {
+      type: Map,
+      of: Object,
+    },
+    therapies: {
+      type: Map,
+      of: Object,
+    },
+    xrays: {
+      type: Map,
+      of: Object,
+    },
 
   },
   {
+    timestamps: true,
+    versionKey: false,
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
   }

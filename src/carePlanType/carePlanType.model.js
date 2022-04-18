@@ -39,14 +39,6 @@ const carePlanTypeSchema = new mongoose.Schema(
       oneperweek: Number,
       everyperweek: Number,
     },
-    adjustments: {
-      caseType: String,
-      feeSchedule: {
-        type: mongoose.Schema.ObjectId,
-        ref: "feeSchedule",
-      },
-      qty: Number,
-    },
     addons: {
       type: Map,
       of: Object,

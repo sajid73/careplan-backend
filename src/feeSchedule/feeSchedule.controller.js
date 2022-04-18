@@ -34,6 +34,23 @@ module.exports.getFeeSchedule = async (req, res, next) => {
   }
 };
 
+module.exports.getFeeScheduleByName = async (req, res, next) => {
+  try {
+    const schedule = await FeeSchedule.find({scheduleName: req.body.scheduleName});
+    res.status(200).json({
+      schedule,
+    });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({
+      error: e.message,
+      data: null,
+      token: null,
+      message: "something went wrong getting fee schedule",
+    });
+  }
+};
+
 module.exports.createFeeSchedule = async (req, res, next) => {
   try {
     const schedule = await FeeSchedule.create(req.body);

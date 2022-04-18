@@ -4,55 +4,89 @@ const CarePlanType = require("../carePlanType/carePlanType.model");
 
 const carePlanSchema = new mongoose.Schema(
   {
-    caseType: {
-      type: String,
-      required: [true],
+    addons: {
+      type: Map,
+      of: Object,
     },
-    feeSchedule: {
-      type: mongoose.Schema.ObjectId,
-      ref: "feeSchedule",
+    adjustments: {
+      caseType: String,
+      feeSchedule: {
+        type: mongoose.Schema.ObjectId,
+        ref: "feeSchedule",
+      },
+      qty: Number,
     },
-    carePlanType: {
-      type: mongoose.Schema.ObjectId,
-      ref: "carePlanType",
-    },
-    insuranceVisits: {
+    balance: {
       type: Number,
+      required: [true, "Balance is required"]
     },
-    cptCode: {
+    carePlan : {
       type: String,
+      required: [true, "Care plan type is required"]
     },
-    diagnosisCodes: {
-      // type: mongoose.Schema.ObjectId,
-      type: String,
-    },
-    chargesPerVisits: {
+    credit: {
       type: Number,
+      required: [true, "Credit value is required"]
     },
-    addOns: {
-      type: String,
+    exams: {
+      type: Map,
+      of: Object,
     },
-    familyMember: {
+    insuranceCost: {
+      type: Number,
+      required: [true, "insurance cost is required"]
+    },
+    monthlyPay: {
+      type: Number,
+      required: [true, "monthly pay is required"]
+    },
+    phaseOfDegeneration: {
       type: Number,
     },
     stageOfCare: {
       type: String,
     },
-    phaseOfDegeneration: {
-      type: Number,
+    therapies: {
+      type: Map,
+      of: Object,
     },
-    credit: {
+    totalCost: {
       type: Number,
+      required: [true, "Total cost is required"]
     },
-    balance: {
+    totalPay: {
       type: Number,
+      required: [true, "Total pay is required"]
     },
-    totalCost: Number,
-    totalPay: Number,
-    monthlyPay: Number,
-    insuranceCoverage: Number,
-    userPayAmount: Number,
+    userCost: {
+      type: Number,
+      required: [true, "User cost is required"]
+    },
+    xrays: {
+      type: Map,
+      of: Object,
+    },
   },
+    // carePlanType: {
+    //   type: mongoose.Schema.ObjectId,
+    //   ref: "carePlanType",
+    // },
+    // insuranceVisits: {
+    //   type: Number,
+    // },
+    // cptCode: {
+    //   type: String,
+    // },
+    // diagnosisCodes: {
+    //   // type: mongoose.Schema.ObjectId,
+    //   type: String,
+    // },
+    // chargesPerVisits: {
+    //   type: Number,
+    // },
+    // familyMember: {
+    //   type: Number,
+    // },
   {
     toJSON: { virtuals: true },
     toObject: { virtuals: true },

@@ -41,10 +41,12 @@ const carePlanSchema = new mongoose.Schema(
       required: [true, "monthly pay is required"]
     },
     phaseOfDegeneration: {
-      type: Number,
+      type: String,
+      required: [true, "Phase of degeneration is required"]
     },
     stageOfCare: {
       type: String,
+      required: [true, "Stage of care is required"]
     },
     therapies: {
       type: Map,

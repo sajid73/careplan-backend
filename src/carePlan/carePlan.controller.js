@@ -63,6 +63,7 @@ module.exports.getCarePlan = async (req, res) => {
 
 module.exports.createCarePlan = async (req, res) => {
   try {
+    console.log(req.body);
     const newPlan = await createAnewCarePlan(req.body);
 
     res.status(201).json({
@@ -70,6 +71,7 @@ module.exports.createCarePlan = async (req, res) => {
       newPlan
     });
   } catch (err) {
+    console.log(err);
     res.status(404).json({
       error: err.message,
       data: null,

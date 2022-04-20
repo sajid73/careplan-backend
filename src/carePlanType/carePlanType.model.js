@@ -13,7 +13,7 @@ const carePlanTypeSchema = new mongoose.Schema(
       trim: true,
       unique: true,
     },
-    stage: {
+    stageOfCare: {
       type: String,
       enum: [
         "Initial Intensive Care",

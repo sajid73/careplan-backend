@@ -9,7 +9,7 @@ module.exports.updatePlan = async (id, CarePlanInfo) => {
 };
 
 module.exports.findCarePlanByName = async (name) => {
-  return await CarePlan.findOne({ planName: name });
+  return await CarePlan.findOne({ carePlan: name });
 };
 
 module.exports.findAllCarePlan = async () => {

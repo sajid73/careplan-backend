@@ -8,20 +8,22 @@ const carePlanSchema = new mongoose.Schema(
       type: Map,
       of: Object,
     },
-    adjustments: {
-      caseType: String,
-      feeSchedule: {
-        type: mongoose.Schema.ObjectId,
-        ref: "feeSchedule",
-      },
-      qty: Number,
-    },
+    // adjustments: {
+    //   caseType: String,
+    //   feeSchedule: {
+    //     type: mongoose.Schema.ObjectId,
+    //     ref: "feeSchedule",
+    //   },
+    //   qty: Number,
+    //   total: Number,
+    // },
     balance: {
       type: Number,
       required: [true, "Balance is required"]
     },
     carePlan : {
       type: String,
+      unique: false,
       required: [true, "Care plan type is required"]
     },
     credit: {

@@ -15,7 +15,7 @@ module.exports.sendVerification = (to, token) => {
   if (!to && !url) {
     return;
   }
-  const url = `${baseApi}/verify/${token}`;
+  const url = `${baseApi}/resetpassword/${token}`;
   const verifyUrl = `<a target='_blank' href=${url}>Reset Password</a>`;
   const body = `Thanks for signing up. Here is the link to reset your password ${verifyUrl}. If you do not recognize this registration, please ignore this.`;
   var mailOptions = {

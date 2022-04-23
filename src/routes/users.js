@@ -20,7 +20,7 @@ router.delete("/logout", logout);
 router.get("/refresh", refreshToken);
 router.patch("/update-password", isAuthenticated, changePassword);
 router.post("/reset-password", resetPasswordEmail);
-router.get("/reset-pass/:token", resetPassword);
+router.post("/reset-pass/:token", resetPassword);
 router.patch("/update", isAuthenticated, updateUser);
 
 router.get("/me", isAuthenticated, getCurrentUser);

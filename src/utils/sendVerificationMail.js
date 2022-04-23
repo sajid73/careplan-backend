@@ -8,7 +8,7 @@ var transporter = nodemailer.createTransport({
   }
 });
 
-const companyEmail = 'no-reply@demo-company.co';
+const companyEmail = 'no-reply@careplan.com';
 const baseApi = process.env.BASE_API || 'http://localhost:3005';
 
 module.exports.sendVerification = (to, token) => {
@@ -16,12 +16,12 @@ module.exports.sendVerification = (to, token) => {
     return;
   }
   const url = `${baseApi}/verify/${token}`;
-  const verifyUrl = `<a target='_blank' href=${url}>${url}</a>`;
-  const body = `Thanks for signing up. Here is the link to verify your email ${verifyUrl}. If you do not recognize this registration, please ignore this.`;
+  const verifyUrl = `<a target='_blank' href=${url}>Reset Password</a>`;
+  const body = `Thanks for signing up. Here is the link to reset your password ${verifyUrl}. If you do not recognize this registration, please ignore this.`;
   var mailOptions = {
     from: companyEmail,
     to,
-    subject: 'Please verify your Email',
+    subject: 'Please reset your password',
     html: body
   };
 

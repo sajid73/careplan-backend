@@ -9,6 +9,8 @@ const {
   getCurrentUser,
   changePassword,
   updateUser,
+  resetPasswordEmail,
+  resetPassword,
 } = require("../user/user.controller");
 
 router.get("/ping", (req, res) => res.send("Server is running"));
@@ -17,6 +19,8 @@ router.post("/login", login);
 router.delete("/logout", logout);
 router.get("/refresh", refreshToken);
 router.patch("/update-password", isAuthenticated, changePassword);
+router.post("/reset-password", resetPasswordEmail);
+router.get("/reset-pass/:token", resetPassword);
 router.patch("/update", isAuthenticated, updateUser);
 
 router.get("/me", isAuthenticated, getCurrentUser);

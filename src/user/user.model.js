@@ -170,6 +170,7 @@ const userSchema = new Schema(
         ],
         default: "patient"
       },
+    generatedToken: String
   },
   {
     timestamps: true,

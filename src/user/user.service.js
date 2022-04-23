@@ -74,3 +74,8 @@ module.exports.updateUser = async (id, updates) => {
   console.log('updating user...', updates);
   return await User.findByIdAndUpdate(id, { ...updates }, { new: true });
 }
+
+// searching user with correct token
+module.exports.findUserByToken = async(token) => {
+  return (await User.findOne({ generatedToken: token }, { password: 0, createdAt: 0, updatedAt: 0 }));
+};

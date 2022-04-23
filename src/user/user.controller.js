@@ -3,6 +3,8 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const { hashPassword } = require("./user.utils");
 const { findInsuranceByUserId } = require("../insurance/insurance.service");
+const { gereratedToken } = require('../utils/generateToken');
+const { sendVerification } = require('../utils/sendVerificationMail');
 
 // check jwt token
 // get current user
@@ -253,6 +255,43 @@ module.exports.changePassword = async (req, res) => {
   } catch (error) {
     console.log(error);
     return res.status(404).json("something went wrong.");
+  }
+};
+
+module.exports.resetPasswordEmail = async (req, res) => {
+  console.log('sending verification mail..');
+  try {
+    const existing = await userService.findUserByEmail(req.body.email);
+    if(!existing){
+      if (existing)
+      return res
+        .status(404)
+        .json({ error: true, message: "Email doesn't exist!" });
+    }
+    const resetToken = await gereratedToken(req.body.email, 5);
+    console.log('generated', resetToken);
+    const userReset = await userService.updateUser(existing._id, {generatedToken: resetToken});
+    const res = await sendVerification(req.body.email, resetToken);
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+module.exports.resetPassword = async(req, res) => {
+  try {
+    const token = req.params.token;
+    const existingToken = await userService.findUserByToken(token);
+    if(existingToken){
+      // reseting password
+      const newPassword = await hashPassword(req.body.password);
+      const user = await userService.updatePassword(userId, newPassword);
+      const userReset = await userService.updateUser(existing._id, {generatedToken: ""});
+      return res.status(200).json({message: 'Password reset successful!'});
+    }
+    return res.status(404).json({ error: true, message: 'Invalid token' });    
+  } catch (error) {
+    console.log(error);
+    return res.status(404).json({error: true, message: 'Something went wrong'});
   }
 };
 

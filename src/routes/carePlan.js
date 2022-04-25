@@ -1,10 +1,10 @@
 const express = require("express");
 const {
-  getAllCarePlan,
   createCarePlan,
+  getAllCarePlans,
   getCarePlan,
   deleteCarePlan,
-  updateCarePlan,
+  updateCarePlan
 } = require("../carePlan/carePlan.controller");
 const {
   createCarePlanType,
@@ -12,7 +12,7 @@ const {
   getCarePlanTypeBySOC,
   updateCarePlanType,
   deleteCarePlanType,
-  getCarePlanTypeByID
+  getCarePlanTypeByID,
 } = require("../carePlanType/carePlanType.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
@@ -22,23 +22,23 @@ router
   .route("/type")
   .post(isAuthenticated, createCarePlanType)
   .get(isAuthenticated, getAllCarePlanType)
-  .get(isAuthenticated, getCarePlanTypeBySOC)
+  .get(isAuthenticated, getCarePlanTypeBySOC);
 
 router
   .route("/type/:careid")
   .get(isAuthenticated, getCarePlanTypeByID)
   .patch(isAuthenticated, updateCarePlanType)
-  .delete(isAuthenticated, deleteCarePlanType)
+  .delete(isAuthenticated, deleteCarePlanType);
 
 router
   .route("/template")
-  .get(isAuthenticated, protectedTo("build-care-plan"), getAllCarePlan)
+  .get(isAuthenticated, getAllCarePlans)
   .post(isAuthenticated, createCarePlan);
 
 router
   .route("/:careid")
-  .get(isAuthenticated, protectedTo("build-care-plan"), getCarePlan)
+  .get(isAuthenticated, getCarePlan)
   .delete(isAuthenticated, protectedTo("build-care-plan"), deleteCarePlan)
-  .patch(isAuthenticated, protectedTo("build-care-plan"), updateCarePlan);
+  .patch(isAuthenticated, updateCarePlan);
 
 module.exports = router;

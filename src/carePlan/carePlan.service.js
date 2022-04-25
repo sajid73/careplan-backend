@@ -1,25 +1,21 @@
 const CarePlan = require("./carePlan.model");
 
-module.exports.createAnewCarePlan = async (CarePlanInfo) => {
-  return await CarePlan.create(CarePlanInfo);
+module.exports.createNewCarePlan = async (info) => {
+  return await CarePlan.create(info);
 };
 
-module.exports.updatePlan = async (id, CarePlanInfo) => {
-  return await CarePlan.findByIdAndUpdate(id, CarePlanInfo);
+module.exports.updateCarePlan = async (id, info) => {
+  return await CarePlan.findByIdAndUpdate(id, info);
 };
 
-module.exports.findCarePlanByName = async (name) => {
-  return await CarePlan.findOne({ carePlan: name });
+module.exports.allCarePlan = async () => {
+  return await CarePlan.find({});
 };
 
-module.exports.findAllCarePlan = async () => {
-  return await CarePlan.find();
+module.exports.deleteCarePlan = async (id) => {
+  return await CarePlan.findByIdAndDelete(id);
 };
 
-module.exports.findAllCarePlanTemplate = async () => {
-  return await CarePlan.find({isTemplate: true});
-};
-
-module.exports.deletePlan = async (id) => {
-  return await CarePlan.delete({_id: id});
-};
+module.exports.findOneCarePlan = async (id) => {
+    return await CarePlan.findById(id);
+}

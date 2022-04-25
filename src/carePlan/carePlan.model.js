@@ -1,102 +1,88 @@
 const mongoose = require("mongoose");
-const feeSchedule = require("../feeSchedule/feeSchedule.model");
-const CarePlanType = require("../carePlanType/carePlanType.model");
+const FeeSchedule = require("../feeSchedule/feeSchedule.model");
 
 const carePlanSchema = new mongoose.Schema(
   {
-    addons: {
-      type: Map,
-      of: Object,
+    adjustments: {
+      caseType: String,
+      feeSchedule: {
+        type: mongoose.Schema.ObjectId,
+        ref: "FeeSchedule",
+      },
+      qty: Number,
+      total: Number,
     },
-    // adjustments: {
-    //   caseType: String,
-    //   feeSchedule: {
-    //     type: mongoose.Schema.ObjectId,
-    //     ref: "feeSchedule",
-    //   },
-    //   qty: Number,
-    //   total: Number,
-    // },
     balance: {
       type: Number,
-      required: [true, "Balance is required"]
-    },
-    carePlan : {
-      type: String,
-      unique: false,
-      required: [true, "Care plan type is required"]
+      required: [true, "Balance is required"],
     },
     credit: {
       type: Number,
-      required: [true, "Credit value is required"]
+      required: [true, "Credit is required"],
+    },
+    totalCost: {
+      type: Number,
+      required: [true, "Total cost is required"],
+    },
+    totalPay: {
+      type: Number,
+      required: [true, "Total pay is required"],
+    },
+    monthlyPay: {
+      type: Number,
+      required: [true, "Monthly pay is required"],
+    },
+    stageOfCare: {
+      type: String,
+      required: [true, "Stage of care is required"],
+    },
+    carePlan: {
+      type: String,
+      required: [true, "Care plan type name is required"],
+    },
+    phaseOfDegeneration: {
+      type: String,
+      required: [true, "Phase of degeneration is required"],
+    },
+    addons: {
+      type: Map,
+      of: Object,
     },
     exams: {
       type: Map,
       of: Object,
     },
-    insuranceCost: {
-      type: Number,
-      required: [true, "insurance cost is required"]
-    },
-    monthlyPay: {
-      type: Number,
-      required: [true, "monthly pay is required"]
-    },
-    phaseOfDegeneration: {
-      type: String,
-      required: [true, "Phase of degeneration is required"]
-    },
-    stageOfCare: {
-      type: String,
-      required: [true, "Stage of care is required"]
-    },
     therapies: {
       type: Map,
       of: Object,
-    },
-    totalCost: {
-      type: Number,
-      required: [true, "Total cost is required"]
-    },
-    totalPay: {
-      type: Number,
-      required: [true, "Total pay is required"]
-    },
-    userCost: {
-      type: Number,
-      required: [true, "User cost is required"]
     },
     xrays: {
       type: Map,
       of: Object,
     },
+    userCost: {
+      type: Number,
+      required: [true, "User cost is required"],
+    },
+    insuranceCost: {
+      type: Number,
+      required: [true, "Insurance cost is required"],
+    },
   },
-    // carePlanType: {
-    //   type: mongoose.Schema.ObjectId,
-    //   ref: "carePlanType",
-    // },
-    // insuranceVisits: {
-    //   type: Number,
-    // },
-    // cptCode: {
-    //   type: String,
-    // },
-    // diagnosisCodes: {
-    //   // type: mongoose.Schema.ObjectId,
-    //   type: String,
-    // },
-    // chargesPerVisits: {
-    //   type: Number,
-    // },
-    // familyMember: {
-    //   type: Number,
-    // },
   {
-    toJSON: { virtuals: true },
-    toObject: { virtuals: true },
+    timestamps: true,
+    versionKey: false,
   }
 );
 
-const CarePlan = mongoose.model("careplan", carePlanSchema);
+carePlanSchema.pre(/^find/, function (next) {
+  this.populate({
+    path: "adjustments",
+    select: "scheduleName code",
+  });
 
+  next();
+});
+
+const CarePlan = mongoose.model("careplan", carePlanSchema);
 module.exports = CarePlan;

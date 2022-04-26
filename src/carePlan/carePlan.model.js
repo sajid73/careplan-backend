@@ -78,7 +78,10 @@ const carePlanSchema = new mongoose.Schema(
 carePlanSchema.pre(/^find/, function (next) {
   this.populate({
     path: "adjustments",
-    select: "scheduleName code",
+    populate: {
+      path: "feeSchedule",
+      select: "scheduleName code",
+    },
   });
 
   next();

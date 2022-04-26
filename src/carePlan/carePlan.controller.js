@@ -41,7 +41,7 @@ module.exports.createCarePlan = async (req, res) => {
 
 module.exports.getCarePlan = async (req, res) => {
   try {
-    const plan = findOneCarePlan(req.params.careid);
+    const plan = await findOneCarePlan(req.params.careid);
     res.status(200).json({
       data: {
         plan,

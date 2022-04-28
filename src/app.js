@@ -12,6 +12,7 @@ const addons = require("./routes/addOns");
 const exam = require("./routes/exams");
 const therapy = require("./routes/therapies");
 const xray = require("./routes/xrays");
+const template = require("./routes/template");
 
 require("./db/db");
 
@@ -39,6 +40,7 @@ app.use("/addons", addons);
 app.use("/exams", exam);
 app.use("/therapies", therapy);
 app.use("/xrays", xray);
+app.use("/template", template);
 
 app.all("*", (req, res, next) => {
   res.status(404).json({

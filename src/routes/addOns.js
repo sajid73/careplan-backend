@@ -9,7 +9,6 @@ const {
 const router = express.Router();
 
 const { isAuthenticated } = require("../user/user.controller");
-const { protectedTo } = require("../utils/protectedTo");
 
 router.all(isAuthenticated).route("/").get(getAddonsList).post(createAddon);
 

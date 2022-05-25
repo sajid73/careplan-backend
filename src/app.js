@@ -13,6 +13,7 @@ const exam = require("./routes/exams");
 const therapy = require("./routes/therapies");
 const xray = require("./routes/xrays");
 const template = require("./routes/template");
+const code = require("./routes/code");
 
 require("./db/db");
 
@@ -41,6 +42,7 @@ app.use("/exams", exam);
 app.use("/therapies", therapy);
 app.use("/xrays", xray);
 app.use("/template", template);
+app.use("/code", code);
 
 app.all("*", (req, res, next) => {
   res.status(404).json({

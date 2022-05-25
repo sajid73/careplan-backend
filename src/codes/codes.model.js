@@ -1,0 +1,26 @@
+const mongoose = require("mongoose");
+
+const codeSchema = new mongoose.Schema(
+  {
+    code: {
+      type: Number,
+      required: [true, "A code type must have a valid code"],
+      unique: true,
+    },
+    category: {
+      type: String,
+      enum: ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"],
+      required: [true, "A code must be under category"],
+    },
+    description: String,
+  },
+  {
+    timestamps: true,
+    versionKey: false,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  }
+);
+
+const Code = mongoose.model("code", codeSchema);
+module.exports = Code;

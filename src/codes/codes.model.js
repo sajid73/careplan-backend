@@ -12,7 +12,22 @@ const codeSchema = new mongoose.Schema(
       enum: ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"],
       required: [true, "A code must be under category"],
     },
-    description: String,
+    description: {
+      type: String,
+      // required: [true, "Should contain some description"],
+    },
+    amount: {
+      type: Map,
+      of: Number,
+    },
+    salesTax: {
+      type: Map,
+      of: Boolean,
+    },
+    disallow: {
+      type: Map,
+      of: Boolean,
+    },
   },
   {
     timestamps: true,

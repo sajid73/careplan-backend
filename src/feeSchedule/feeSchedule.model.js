@@ -1,27 +1,33 @@
 const mongoose = require("mongoose");
-const Code = require("../codes/codes.model");
 
 const feeScheduleSchema = new mongoose.Schema(
   {
-    scheduleName: {
+    name: {
       type: String,
       required: [true, "A schedule must have name"],
-    },
-    discount: {
-      type: Number,
+      unique: true,
     },
     caseType: {
       type: String,
+      enum: [
+        "Cash",
+        "Insurance",
+        "Medicare",
+        "Personal Injury",
+        "Worker's Comp",
+      ],
       required: [true, "A schedule must have case type"],
     },
-    code: [
-      {
-        type: mongoose.Schema.ObjectId,
-        ref: "Code",
-      },
-    ],
+    discount: {
+      type: Boolean,
+    },
+    default: {
+      type: Boolean,
+    },
   },
   {
+    timestamps: true,
+    versionKey: false,
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
   }

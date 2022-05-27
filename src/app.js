@@ -8,10 +8,6 @@ const teamMemberRouter = require("./routes/teamMember");
 const patientRouter = require("./routes/patients");
 const carePlanRouter = require("./routes/carePlan");
 const feeScheduleRouter = require("./routes/feeschedule");
-const addons = require("./routes/addOns");
-const exam = require("./routes/exams");
-const therapy = require("./routes/therapies");
-const xray = require("./routes/xrays");
 const template = require("./routes/template");
 const code = require("./routes/code");
 
@@ -37,10 +33,6 @@ app.use("/team-member", teamMemberRouter);
 app.use("/patients", patientRouter);
 app.use("/careplan", carePlanRouter);
 app.use("/fee-schedule", feeScheduleRouter);
-app.use("/addons", addons);
-app.use("/exams", exam);
-app.use("/therapies", therapy);
-app.use("/xrays", xray);
 app.use("/template", template);
 app.use("/code", code);
 

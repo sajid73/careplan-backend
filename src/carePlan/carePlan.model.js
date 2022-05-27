@@ -44,22 +44,6 @@ const carePlanSchema = new mongoose.Schema(
       type: String,
       required: [true, "Phase of degeneration is required"],
     },
-    addons: {
-      type: Map,
-      of: Object,
-    },
-    exams: {
-      type: Map,
-      of: Object,
-    },
-    therapies: {
-      type: Map,
-      of: Object,
-    },
-    xrays: {
-      type: Map,
-      of: Object,
-    },
     userCost: {
       type: Number,
       required: [true, "User cost is required"],

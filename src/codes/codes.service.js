@@ -8,6 +8,10 @@ module.exports.getAllCode = async () => {
   return await Code.find();
 };
 
+module.exports.findByCategory = async (query) => {
+  return await Code.find(query);
+};
+
 module.exports.getCode = async (id) => {
   return await Code.findOne(id);
 };

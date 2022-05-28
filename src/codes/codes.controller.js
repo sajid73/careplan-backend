@@ -4,6 +4,7 @@ const {
   getCode,
   updateCode,
   deleteCode,
+  findByCategory,
 } = require("./codes.service");
 
 module.exports.createNewCode = async (req, res) => {
@@ -13,6 +14,22 @@ module.exports.createNewCode = async (req, res) => {
     res.status(201).json({
       status: "success",
       newCode,
+    });
+  } catch (err) {
+    res.status(404).json({
+      error: err.message,
+      data: null,
+      message: "Cann't create code!",
+    });
+  }
+};
+
+module.exports.findCodeByQuery = async (req, res) => {
+  try {
+    const codeList = await findByCategory(req.body);
+
+    res.status(200).json({
+      codeList,
     });
   } catch (err) {
     res.status(404).json({

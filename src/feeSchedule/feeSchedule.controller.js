@@ -50,8 +50,6 @@ module.exports.creatingFeeSchedule = async (req, res, next) => {
     console.error(e);
     return res.status(500).json({
       error: e.message,
-      data: null,
-      token: null,
       message: "something went wrong creating fee schedules",
     });
   }

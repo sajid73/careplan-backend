@@ -5,6 +5,7 @@ const {
   getACode,
   codeUpdate,
   deleteACode,
+  findCodeByQuery,
 } = require("../codes/codes.controller");
 const router = express.Router();
 
@@ -14,7 +15,8 @@ const { protectedTo } = require("../utils/protectedTo");
 router
   .route("/")
   .get(isAuthenticated, getCodeList)
-  .post(isAuthenticated, protectedTo("fee-schedules"), createNewCode);
+  .post(isAuthenticated, protectedTo("fee-schedules"), createNewCode)
+  .patch(isAuthenticated, findCodeByQuery);
 
 router
   .route("/:id")

@@ -8,6 +8,11 @@ const {
   getDefaultFS,
   setDefaultFS,
 } = require("../feeSchedule/feeSchedule.controller");
+const {
+  getSalesTax,
+  updateSalexTax,
+  creatingSalesTax,
+} = require("../feeSchedule/salesTax/salesTax.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
 const router = express.Router();
@@ -20,6 +25,13 @@ router
 router.route("/default").get(isAuthenticated, getDefaultFS);
 
 router.route("/default/:fid").get(isAuthenticated, setDefaultFS);
+
+router
+  .route("/salestax")
+  .get(isAuthenticated, getSalesTax)
+  // .post(isAuthenticated, creatingSalesTax);
+
+router.route("/salestax/:stid").patch(isAuthenticated, updateSalexTax);
 
 router
   .route("/:fid")

@@ -1,10 +1,10 @@
-const mongoose = require('mongoose');
-const { db } = require('../config/config');
+const mongoose = require("mongoose");
+const { db } = require("../config/config");
 
 const dbURL = db.db_uri;
 if (!dbURL) {
-  console.error('Mongo URL not set in env file or config.js');
-  return new Error('Mongo URL not set in env file or config.js');
+  console.error("Mongo URL not set in env file or config.js");
+  return new Error("Mongo URL not set in env file or config.js");
 }
 mongoose.connect(
   dbURL,
@@ -13,12 +13,14 @@ mongoose.connect(
     useUnifiedTopology: true,
     useFindAndModify: false,
     useCreateIndex: true,
+    useCreateIndex: true,
+    autoIndex: true,
   },
   (error) => {
     if (error) {
       console.error(`FAILED to connect using mongoose. ${error}`);
     } else {
-      console.info('Connected to DB server');
+      console.info("Connected to DB server");
     }
   }
 );

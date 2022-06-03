@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Code = require("../codes/codes.model");
 const feeSchedule = require("../feeSchedule/feeSchedule.model");
+const Template = require("../templates/templates.model");
 
 const carePlanTypeSchema = new mongoose.Schema(
   {
@@ -36,15 +37,65 @@ const carePlanTypeSchema = new mongoose.Schema(
       oneperweek: Number,
       everyperweek: Number,
     },
-    codes: [
-      {
-        code: {
+    template: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Template",
+    },
+    AddOns: {
+      type: Map,
+      of: {
+        code: Number,
+        id: {
           type: mongoose.Schema.ObjectId,
           ref: "Code",
         },
-        quantity: Number,
+        visits: Number,
       },
-    ],
+    },
+    Adjustments: {
+      type: Map,
+      of: {
+        code: Number,
+        id: {
+          type: mongoose.Schema.ObjectId,
+          ref: "Code",
+        },
+        visits: Number,
+      },
+    },
+    Exams: {
+      type: Map,
+      of: {
+        code: Number,
+        id: {
+          type: mongoose.Schema.ObjectId,
+          ref: "Code",
+        },
+        visits: Number,
+      },
+    },
+    Therapies: {
+      type: Map,
+      of: {
+        code: Number,
+        id: {
+          type: mongoose.Schema.ObjectId,
+          ref: "Code",
+        },
+        visits: Number,
+      },
+    },
+    XRays: {
+      type: Map,
+      of: {
+        code: Number,
+        id: {
+          type: mongoose.Schema.ObjectId,
+          ref: "Code",
+        },
+        visits: Number,
+      },
+    },
   },
   {
     timestamps: true,

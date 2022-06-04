@@ -5,7 +5,7 @@ const {
   updatePlanType,
   deletePlanType,
   findCarePlanTypeBySOC,
-  findCarePlanTypeByID
+  findCarePlanTypeByID,
 } = require("./carePlanType.service");
 
 module.exports.getAllCarePlanType = async (req, res) => {
@@ -13,7 +13,7 @@ module.exports.getAllCarePlanType = async (req, res) => {
     const plansType = await findAllCarePlanType();
     res.status(200).json({
       total: plansType.length,
-      plansType
+      plansType,
     });
   } catch (err) {
     console.log(err);
@@ -30,9 +30,7 @@ module.exports.getCarePlanType = async (req, res) => {
   try {
     const plan = await findCarePlanTypeByName(req.body);
     res.status(200).json({
-      data: {
-        plan,
-      },
+      plan,
     });
   } catch (err) {
     res.status(404).json({
@@ -64,7 +62,7 @@ module.exports.getCarePlanTypeByID = async (req, res) => {
 
 module.exports.createCarePlanType = async (req, res) => {
   try {
-    console.log(req.body)
+    console.log(req.body);
     const newPlan = await createAnewCarePlanType(req.body);
 
     res.status(201).json({
@@ -72,7 +70,7 @@ module.exports.createCarePlanType = async (req, res) => {
       newPlan,
     });
   } catch (err) {
-    console.log(err)
+    console.log(err);
     res.status(404).json({
       error: err.message,
       data: null,
@@ -106,7 +104,7 @@ module.exports.deleteCarePlanType = async (req, res) => {
 
     res.status(200).json({
       status: "success",
-      data: null
+      data: null,
     });
   } catch (err) {
     res.status(404).json({
@@ -120,10 +118,10 @@ module.exports.deleteCarePlanType = async (req, res) => {
 
 module.exports.getCarePlanTypeBySOC = async (req, res) => {
   try {
-    const carePlanTypes = await findCarePlanTypeBySOC(req.body.stageOfCare);
+    const carePlanTypes = await findCarePlanTypeBySOC(req.body);
     res.status(200).json({
       status: "success",
-      carePlanTypes
+      carePlanTypes,
     });
   } catch (err) {
     res.status(404).json({

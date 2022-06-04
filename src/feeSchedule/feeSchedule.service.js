@@ -15,6 +15,10 @@ module.exports.allFeeSchedule = async () => {
   return await FeeSchedule.find();
 };
 
+module.exports.findByCaseType = async (query) => {
+  return await FeeSchedule.find(query);
+};
+
 module.exports.deleteFeeSchedule = async (id) => {
   return await FeeSchedule.findByIdAndDelete(id);
 };

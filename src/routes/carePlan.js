@@ -4,7 +4,7 @@ const {
   getAllCarePlans,
   getCarePlan,
   deleteCarePlan,
-  updateCarePlan
+  updateCarePlan,
 } = require("../carePlan/carePlan.controller");
 const {
   createCarePlanType,
@@ -13,6 +13,7 @@ const {
   updateCarePlanType,
   deleteCarePlanType,
   getCarePlanTypeByID,
+  getCarePlanType
 } = require("../carePlanType/carePlanType.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
@@ -22,7 +23,7 @@ router
   .route("/type")
   .post(isAuthenticated, createCarePlanType)
   .get(isAuthenticated, getAllCarePlanType)
-  .get(isAuthenticated, getCarePlanTypeBySOC);
+  .patch(isAuthenticated, getCarePlanType);
 
 router
   .route("/type/:careid")

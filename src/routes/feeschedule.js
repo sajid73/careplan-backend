@@ -7,6 +7,7 @@ const {
   deleteFSchedule,
   getDefaultFS,
   setDefaultFS,
+  findScheduleByQuery,
 } = require("../feeSchedule/feeSchedule.controller");
 const {
   getSalesTax,
@@ -20,16 +21,15 @@ const router = express.Router();
 router
   .route("/")
   .post(isAuthenticated, protectedTo("fee-schedules"), creatingFeeSchedule)
-  .get(isAuthenticated, feeSchedules);
+  .get(isAuthenticated, feeSchedules)
+  .patch(isAuthenticated, findScheduleByQuery);
 
 router.route("/default").get(isAuthenticated, getDefaultFS);
 
 router.route("/default/:fid").get(isAuthenticated, setDefaultFS);
 
-router
-  .route("/salestax")
-  .get(isAuthenticated, getSalesTax)
-  // .post(isAuthenticated, creatingSalesTax);
+router.route("/salestax").get(isAuthenticated, getSalesTax);
+// .post(isAuthenticated, creatingSalesTax);
 
 router.route("/salestax/:stid").patch(isAuthenticated, updateSalexTax);
 

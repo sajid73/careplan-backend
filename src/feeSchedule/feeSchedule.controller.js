@@ -6,6 +6,7 @@ const {
   deleteFeeSchedule,
   findDefaultFS,
   setDefaultFS,
+  findByCaseType,
 } = require("./feeSchedule.service");
 
 module.exports.feeSchedules = async (req, res, next) => {
@@ -120,6 +121,21 @@ module.exports.setDefaultFS = async (req, res, next) => {
     return res.status(500).json({
       error: e.message,
       message: "something went wrong setting default fee schedule",
+    });
+  }
+};
+
+module.exports.findScheduleByQuery = async (req, res) => {
+  try {
+    const schedule = await findByCaseType(req.body);
+    res.status(200).json({
+      schedule,
+    });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({
+      error: e.message,
+      message: "something went wrong getting fee schedule",
     });
   }
 };

@@ -62,10 +62,10 @@ module.exports.getACode = async (req, res) => {
     const code = await getCode(req.params.id);
 
     res.status(200).json({
-      status: "success",
       code,
     });
   } catch (err) {
+    console.log(err.message);
     res.status(404).json({
       error: err.message,
       data: null,

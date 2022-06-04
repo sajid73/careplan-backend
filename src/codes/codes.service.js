@@ -13,7 +13,7 @@ module.exports.findByCategory = async (query) => {
 };
 
 module.exports.getCode = async (id) => {
-  return await Code.findOne(id);
+  return await Code.findById(id);
 };
 
 module.exports.updateCode = async (id, info) => {

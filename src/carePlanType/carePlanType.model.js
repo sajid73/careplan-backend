@@ -49,7 +49,7 @@ const carePlanTypeSchema = new mongoose.Schema(
           type: mongoose.Schema.ObjectId,
           ref: "Code",
         },
-        visits: Number,
+        visits: [Number],
       },
     },
     Adjustments: {
@@ -60,7 +60,7 @@ const carePlanTypeSchema = new mongoose.Schema(
           type: mongoose.Schema.ObjectId,
           ref: "Code",
         },
-        visits: Number,
+        visits: [Number],
       },
     },
     Exams: {
@@ -71,7 +71,7 @@ const carePlanTypeSchema = new mongoose.Schema(
           type: mongoose.Schema.ObjectId,
           ref: "Code",
         },
-        visits: Number,
+        visits: [Number],
       },
     },
     Therapies: {
@@ -82,7 +82,7 @@ const carePlanTypeSchema = new mongoose.Schema(
           type: mongoose.Schema.ObjectId,
           ref: "Code",
         },
-        visits: Number,
+        visits: [Number],
       },
     },
     XRays: {
@@ -93,7 +93,7 @@ const carePlanTypeSchema = new mongoose.Schema(
           type: mongoose.Schema.ObjectId,
           ref: "Code",
         },
-        visits: Number,
+        visits: [Number],
       },
     },
   },

@@ -32,7 +32,7 @@ router
   .delete(isAuthenticated, deleteCarePlanType);
 
 router
-  .route("/template")
+  .route("/")
   .get(isAuthenticated, getAllCarePlans)
   .post(isAuthenticated, createCarePlan);
 

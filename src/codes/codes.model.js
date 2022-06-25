@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const codeSchema = new mongoose.Schema(
   {
     code: {
-      type: Number,
+      type: String,
       required: [true, "A code type must have a valid code"],
       unique: true,
     },

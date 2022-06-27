@@ -1,7 +1,11 @@
-const Patient = require("../user/user.model");
+const Patient = require("../patient/patient.model");
 
 module.exports.addPatient = async (patientData) => {
   return await Patient.create(patientData);
+};
+
+module.exports.findPatient = async (pid) => {
+  return await Patient.findById(pid);
 };
 
 module.exports.findPatientByEmail = async (email) => {
@@ -9,7 +13,7 @@ module.exports.findPatientByEmail = async (email) => {
 };
 
 module.exports.findAllPatient = async () => {
-  return await Patient.find({ role: "patient" }, { password: 0, createdAt: 0, updatedAt: 0, role: 0, permissions: 0 });
+  return await Patient.find({ }, { createdAt: 0, updatedAt: 0 });
 };
 
 module.exports.updatePrimaryInsurance = async (pid, primaryInsurance) => {

@@ -1,7 +1,8 @@
-const { findAllPatient, updatePrimaryInsurance, updateSecondaryInsurance, addPatient, findPatientByEmail } = require("./patient.service");
+const { findAllPatient, updatePrimaryInsurance, updateSecondaryInsurance, addPatient, findPatientByEmail, findPatient } = require("./patient.service");
 
 const insuranceService = require('../insurance/insurance.service');
 const { updateUser, findUserById } = require("../user/user.service");
+const insuranceModel = require("../insurance/insurance.model");
 
 module.exports.getAllPatients = async (req, res, next) => {
   try {
@@ -20,6 +21,22 @@ module.exports.getAllPatients = async (req, res, next) => {
     });
   }
 };
+
+module.exports.findAPatient = async (req, res) => {
+  try {
+    console.log(req.params.pid);
+    const patient = await findPatient(req.params.pid);
+    return res.status(200).json({
+      patient
+    })
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({
+      error: e.message,
+      message: "wrong information!",
+    });
+  }
+}
 
 module.exports.addNewPatient = async (req, res, next) => {
   try {
@@ -49,16 +66,20 @@ module.exports.addPrimaryInsurance = async (req, res) => {
   try {
     const { primary } = req.body
     const { primaryInsurance } = req.user;
+    const { pid } = req.params;
     if (primaryInsurance) return res.status(401).json({
       message: "Already has a primary insurance",
     });
-    const saveInsurance = await insuranceService.saveInsurance({ ...primary, userId: req.headers.id })
+    const saveInsurance = await insuranceService.saveInsurance(primary);
+    const patient = await updatePrimaryInsurance(pid, saveInsurance._id);
+
     return res.status(201).json({
-      message: 'Insurance added',
+      message: 'Primary insurance added',
       primary: saveInsurance,
-    })
+      patient
+    });
   } catch (e) {
-    console.error(e);
+    console.error(e.message);
     return res.status(500).json({
       error: e.message,
       message: "request failed",
@@ -66,46 +87,57 @@ module.exports.addPrimaryInsurance = async (req, res) => {
   }
 }
 
-module.exports.primaryInsurance = async (req, res) => {
+module.exports.addSecondaryInsurance = async (req, res) => {
   try {
-    const updates = req.body;
-    delete updates.role;
-    delete updates.password;
-    delete updates.email;
-    console.log(updates);
-    const patient = await updatePrimaryInsurance(req.params.pid, updates.primaryInsurance);
-    console.log(patient);
-    res.status(200).json({
+    const { secondary } = req.body
+    const { secondaryInsurance } = req.user;
+    const { pid } = req.params;
+    if (secondaryInsurance) return res.status(401).json({
+      message: "Already has a primary insurance",
+    });
+    const saveInsurance = await insuranceService.saveInsurance(secondary);
+    const patient = await updateSecondaryInsurance(pid, saveInsurance._id);
+
+    return res.status(201).json({
+      message: 'Secondary insurance added',
+      primary: saveInsurance,
       patient
     });
   } catch (e) {
-    console.error(e);
+    console.error(e.message);
     return res.status(500).json({
       error: e.message,
-      data: null,
-      token: null,
-      message: "something went wrong",
+      message: "request failed",
     });
   }
 }
 
-module.exports.secondaryInsurance = async (req, res, next) => {
+// insurance finding
+
+module.exports.findInsurance = async (req, res) => {
   try {
-    const updates = req.body;
-    delete updates.role;
-    delete updates.password;
-    delete updates.email;
-    const patient = await updateSecondaryInsurance(req.params.pid, updates.secondaryInsurance);
-    res.status(200).json({
-      patient
+    const insurance = await insuranceModel.findById(req.params.iid);
+    return res.status(201).json({
+      insurance
     })
   } catch (e) {
-    console.error(e);
     return res.status(500).json({
       error: e.message,
-      data: null,
-      token: null,
-      message: "something went wrong",
+      message: "something went on finding insurance",
+    });
+  }
+}
+
+module.exports.updateInsurance = async (req, res) => {
+  try {
+    const insurance = await insuranceModel.findByIdAndUpdate(req.params.iid, req.body);
+    return res.status(201).json({
+      insurance
+    })
+  } catch (e) {
+    return res.status(500).json({
+      error: e.message,
+      message: "something went on updating insurance",
     });
   }
 }

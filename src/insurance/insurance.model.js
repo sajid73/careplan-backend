@@ -42,7 +42,7 @@ const insuranceSchema = new mongoose.Schema(
     visits_allowed: Number,
     visits_used: Number,
     allowed_percentage: Number,
-    amount_max_per_visit: { type: Number, default: undefined },
+    amount_max_per_visit: Number,
     visit_co_pay: Number,
     exam_co_pay: Number,
     co_insurance: Number,

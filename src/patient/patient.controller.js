@@ -92,6 +92,7 @@ module.exports.addSecondaryInsurance = async (req, res) => {
     const { secondary } = req.body
     const { secondaryInsurance } = req.user;
     const { pid } = req.params;
+    console.log(req.body);
     if (secondaryInsurance) return res.status(401).json({
       message: "Already has a primary insurance",
     });
@@ -117,7 +118,7 @@ module.exports.addSecondaryInsurance = async (req, res) => {
 module.exports.findInsurance = async (req, res) => {
   try {
     const insurance = await insuranceModel.findById(req.params.iid);
-    return res.status(201).json({
+    return res.status(200).json({
       insurance
     })
   } catch (e) {

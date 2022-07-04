@@ -43,11 +43,9 @@ module.exports.getCarePlan = async (req, res) => {
   try {
     const plan = await findOneCarePlan(req.params.careid);
     res.status(200).json({
-      data: {
-        plan,
-      },
+      plan
     });
-  } catch (error) {
+  } catch (err) {
     res.status(404).json({
       error: err.message,
       data: null,

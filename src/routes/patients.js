@@ -9,6 +9,7 @@ const {
   addSecondaryInsurance,
   updateInsurance,
   findInsurance,
+  updateAPatient,
 } = require("../patient/patient.controller");
 const { isAuthenticated } = require("../user/user.controller");
 const { protectedTo } = require("../utils/protectedTo");
@@ -19,7 +20,10 @@ router
   .get(isAuthenticated, protectedTo("patient"), getAllPatients)
   .post(isAuthenticated, protectedTo("patient"), addNewPatient);
 
-router.route("/:pid").get(isAuthenticated, findAPatient);
+router
+  .route("/:pid")
+  .get(isAuthenticated, findAPatient)
+  .patch(isAuthenticated, updateAPatient);
 
 router.post(
   "/primaryinsurance/:pid",

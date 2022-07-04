@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const FeeSchedule = require("../feeSchedule/feeSchedule.model");
+const CarePlanType = require("../carePlanType/carePlanType.model");
 
 const carePlanSchema = new mongoose.Schema(
   {
@@ -75,6 +76,10 @@ const carePlanSchema = new mongoose.Schema(
       months: Number,
       visits: Number,
     },
+    carePlanType: {
+      type: mongoose.Schema.ObjectId,
+      ref: "CarePlanType",
+    },
     caseType: String,
     cost: {
       insuranceCoverage: Number,
@@ -94,6 +99,14 @@ const carePlanSchema = new mongoose.Schema(
     versionKey: false,
   }
 );
+
+carePlanSchema.pre(/^find/, function(next) {
+  this.populate({
+    path: 'feeSchedule',
+    select: 'name'
+  });
+  next();
+})
 
 const CarePlan = mongoose.model("careplan", carePlanSchema);
 module.exports = CarePlan;

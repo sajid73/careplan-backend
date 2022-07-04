@@ -8,6 +8,10 @@ module.exports.findPatient = async (pid) => {
   return await Patient.findById(pid);
 };
 
+module.exports.updatePatient = async (pid, info) => {
+  return await Patient.findByIdAndUpdate(pid, info);
+};
+
 module.exports.findPatientByEmail = async (email) => {
   return await Patient.findOne({ email: email });
 };

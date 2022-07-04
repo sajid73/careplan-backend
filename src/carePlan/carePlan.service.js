@@ -17,5 +17,5 @@ module.exports.deleteCarePlan = async (id) => {
 };
 
 module.exports.findOneCarePlan = async (id) => {
-    return await CarePlan.findById(id);
-}
+  return await CarePlan.findById(id);
+};

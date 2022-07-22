@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const CarePlan = require("../carePlan/carePlan.model");
+const careplan = require("../carePlan/carePlan.model");
 const Insurance = require("../insurance/insurance.model");
 
 const patientSchema = new mongoose.Schema(
@@ -25,12 +25,12 @@ const patientSchema = new mongoose.Schema(
     },
     currentCarePlan: {
       type: mongoose.Schema.ObjectId,
-      ref: "CarePlan",
+      ref: "careplan",
     },
     previousCarePlans: [
       {
         type: mongoose.Schema.ObjectId,
-        ref: "CarePlan",
+        ref: "careplan",
       },
     ],
     primaryInsurance: {
@@ -50,5 +50,13 @@ const patientSchema = new mongoose.Schema(
     toObject: { virtuals: true },
   }
 );
+
+patientSchema.pre(/^find/, function(next) {
+  this.populate({
+    path: 'currentCarePlan',
+    select: 'caseType'
+  });
+  next();
+});
 
 module.exports = mongoose.model("Patient", patientSchema);

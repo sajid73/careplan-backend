@@ -3,6 +3,9 @@ const logger = require("morgan");
 const cors = require("cors");
 require("dotenv").config({ path: `${__dirname}/../.env` });
 
+require('./carePlan/carePlan.model');
+require('./patient/patient.model');
+
 const usersRouter = require("./routes/users");
 const teamMemberRouter = require("./routes/teamMember");
 const patientRouter = require("./routes/patients");

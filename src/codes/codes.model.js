@@ -20,6 +20,14 @@ const codeSchema = new mongoose.Schema(
       type: Map,
       of: Number,
     },
+    discountedAmount: {
+      type: Map,
+      of: Number,
+    },
+    amount: {
+      type: Map,
+      of: Number,
+    },
     salesTax: {
       type: Map,
       of: Boolean,

@@ -25,11 +25,11 @@ const insuranceSchema = new mongoose.Schema(
     },
     family_deductable: {
       type: Number,
-      required: [true, "family deductable is required"],
+      // required: [true, "family deductable is required"],
     },
     family_deductable_Met: {
       type: Number,
-      required: [true, "family deductable met is required"],
+      // required: [true, "family deductable met is required"],
     },
     start_meeting_deductable: {
       type: String,

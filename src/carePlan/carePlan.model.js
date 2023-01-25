@@ -86,6 +86,8 @@ const carePlanSchema = new mongoose.Schema(
       monthlyCost: Number,
       totalCost: Number,
       userCost: Number,
+      insuranceSavings: Number,
+      defaultFeeScheduleCost: Number
     },
     feeSchedule: {
       type: mongoose.Schema.ObjectId,
@@ -93,6 +95,7 @@ const carePlanSchema = new mongoose.Schema(
     },
     phaseOfDegenration: String,
     stageOfCare: String,
+    planName: String
   },
   {
     timestamps: true,

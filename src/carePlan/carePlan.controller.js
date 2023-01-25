@@ -25,6 +25,7 @@ module.exports.getAllCarePlans = async (req, res) => {
 
 module.exports.createCarePlan = async (req, res) => {
   try {
+    console.log(req.body)
     const newPlan = await createNewCarePlan(req.body);
     res.status(201).json({
       status: "success",
